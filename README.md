@@ -1,5 +1,12 @@
 # ICP literature review and synthesis
 
+> **The paper:** *The Constrained Future: A Testable Information-Constraint Principle for Persistent
+> Organization* (Douglas Clark). Submitted to *BioSystems* as a Hypothesis article, November 2026; a preprint,
+> not yet peer reviewed. **[Read the PDF](output/pdf/icp_biosystems_revision_r1.pdf)** (19 pages).
+>
+> Companion experiments, including the reversible "shadow" work submitted to *Complex Systems*, are in the
+> [Iota repository](https://github.com/fmertz55/iota).
+
 ## Purpose
 
 This project critically evaluates the proposed **Information-Constraint
@@ -61,11 +68,12 @@ state augmentation, and reasonable changes of representation.
 
 Read the current products in this order:
 
-1. `synthesis/viability_verdict.md`
-2. `manuscript/outline.md`
-3. `output/pdf/iota_icp_scientific_synthesis.pdf`
-4. `output/pdf/how_the_past_changes_what_can_happen_next.pdf`
-5. the nine bounded reports in `synthesis/pilot_batch_*.md`
+1. `output/pdf/icp_biosystems_revision_r1.pdf` (the submitted paper)
+2. `synthesis/viability_verdict.md`
+3. `manuscript/outline.md`
+4. `output/pdf/iota_icp_scientific_synthesis.pdf`
+5. `output/pdf/how_the_past_changes_what_can_happen_next.pdf` (plain-language companion, written for the earlier long version)
+6. the nine bounded reports in `synthesis/pilot_batch_*.md`
 
 ### Completed evidence batches
 

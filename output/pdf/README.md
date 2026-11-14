@@ -1,5 +1,13 @@
 # Manuscript PDFs
 
+**Current paper:** `icp_biosystems_revision_r1.pdf` — *The Constrained Future: A Testable Information-Constraint
+Principle for Persistent Organization*, the 19-page revision submitted to BioSystems (Hypothesis article) in
+November 2026. Its text is identical to the compiled upload source. SHA-256: `987d99fde449f42824d0c37378ce204de5b5667e48527a5d4f934c08d996ad96`
+
+The files below are from the July 2026 version and are kept for the record. `icp_biosystems_submission.pdf`
+(47 pages) is **superseded** by the revision above.
+
+
 The ICP technical and BioSystems submission PDFs were rebuilt and visually
 inspected on 2026-07-21. The lay companion is retained as a separate artifact
 and is not part of the journal submission package.
