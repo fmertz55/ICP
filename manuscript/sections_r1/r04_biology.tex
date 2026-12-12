@@ -21,14 +21,77 @@ constraint in the terms of Section~\ref{sec:formalism}. Constructive
 origin-of-life work supplies controls in both directions. Cooperative RNA
 networks can outgrow selfish cycles \citep{VaidyaEtAl2012CooperativeRNA}, while
 compositional autocatalytic networks show that self-maintenance need not yield
-selected heredity \citep{VasasEtAl2010Evolvability}.
+selected heredity \citep{VasasEtAl2010Evolvability} \status{[E]}.
 
 Constraint-closure theory gives these cases a common organizational reading:
 an enzyme may constrain one reaction while being produced and degraded on
 another timescale, so constraints persist through the turnover of their
 realizers \citep{MontevilMossio2015Closure}. Whether closure grounds function or
 normativity remains contested \citep{Garson2017AgainstOrganizational,
-Corti2023OrganizationalNormativity}.
+Corti2023OrganizationalNormativity} \status{[I]}.
+
+% R2-7: Kundu & Peterson discussed, not only listed
+The carrier question has already been asked, and answered against chromatin,
+in a second yeast memory. Faster re-induction of the \textit{GAL} genes was
+first attributed to SWI/SNF-dependent chromatin \citep{KunduEtAl2007SWISNF}.
+A heterokaryon assay then placed long-term memory in cytoplasmic factors made
+during the earlier induction \citep{ZacharioudakisEtAl2007GALMemory}, and Kundu
+and Peterson showed that it requires the signal transducer Gal1, survives loss
+of SWI/SNF or of the nuclear-pore protein Nup2, and disappears when Gal3 is
+overexpressed, while promoter nucleosome positions do not carry it
+\citep{KunduPeterson2010GALMemory} \status{[E]}. In ICP's terms, carrier
+interventions moved the carrier from chromatin to a protein pool that is
+diluted at division rather than re-made, so \textit{GAL} memory has no
+successor carrier and its lifetime of four to six divisions is that of the
+original carrier \status{[I]}. \textit{INO1}, where the mark is actively
+re-incorporated, is the contrasting case (Section~\ref{sec:ino1}).
+Table~\ref{tab:systems} compares the four systems, and adds the cases in which
+ICP does not apply.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Four records with carriers of unrelated chemistry, and the cases in
+which ICP does not apply. In the four system rows, entries in the first four columns are
+established \status{[E]}; the last column states whether the succession test of
+Section~\ref{sec:criterion} can be run.}
+\label{tab:systems}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.15\linewidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X}
+\toprule
+System & Carrier & How the carrier is replaced & Record versus role &
+Succession test \\
+\midrule
+\textit{INO1} memory \citep{LightEtAl2010INO1,SumpEtAl2022INO1Memory} &
+H3K4me2 at the promoter & New nucleosomes re-marked by SET3C and COMPASS &
+Record shown for 3--4 generations; role untested & Can be run; designed here
+(Section~\ref{sec:ino1}) \\
+\addlinespace
+\textit{GAL} memory
+\citep{ZacharioudakisEtAl2007GALMemory,KunduPeterson2010GALMemory} &
+Cytoplasmic Gal1 and Gal3, not chromatin & Not replaced; diluted at division &
+Chromatin features examined do not carry long-term memory & Not applicable: no
+successor \\
+\addlinespace
+{[}PSI$^{+}${]} prion
+\citep{SerioEtAl2000Nucleated,ShorterLindquist2005Prions,HalfmannLindquist2010Extreme}
+& Sup35 amyloid conformation & Newly made Sup35 converted by templating &
+Aggregate and stop-codon read-through assayed separately & Can be run; not yet
+run \\
+\addlinespace
+CRISPR immunity \citep{BarrangouEtAl2007CRISPR} & Spacer sequence in the
+CRISPR array & DNA replication & Role also needs the \textit{cas} genes & Can be
+run; uninformative, since copying is near-exact \\
+\addlinespace
+Where ICP does not apply & A carrier never replaced; a memory with no
+localizable carrier; a role not declarable in advance & --- & --- & Succession
+clause empty; intervention gate representation-dependent; test unfalsifiable \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 Every example nonetheless has a sufficient ordinary mechanism: sequence and
 base pairing, chromatin chemistry, protein structure, population dynamics, and
@@ -37,4 +100,5 @@ will appear history-dependent; an adequate physical state includes the
 carrier. Generic future-shaping is therefore not ICP novelty. What biology does
 provide is experimentally controllable systems in which the full criterion of
 Section~\ref{sec:criterion}---including succession---can be applied and,
-crucially, can fail. The next section applies it to one such system in detail.
+crucially, can fail \status{[I]}. The next section applies it to one such
+system in detail.
