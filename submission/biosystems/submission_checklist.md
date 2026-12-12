@@ -5,7 +5,7 @@
 - Journal-facing LaTeX master and PDF
 - Article type identified as Hypothesis Paper
 - Abstract at or below 250 words
-- Seven keywords
+- Six keywords
 - Five highlights, each at or below 85 characters
 - Corresponding-author email
 - Data/code availability, ethics, funding, competing-interest, CRediT, and AI-use statements
