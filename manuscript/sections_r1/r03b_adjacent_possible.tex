@@ -51,7 +51,7 @@ fractional expansion rate of Fisher-information volume
 ICP therefore cannot claim history-dependent accessibility, triggered support
 growth, correlated novelty, a plateau-to-explosion transition, the Heaps and
 Zipf regularities, or a geometric measure of expansion. All of these are prior
-art.
+art \status{[E]}.
 
 \subsection{What is left unspecified}
 
@@ -101,22 +101,46 @@ role-equivalent successor, remains realized:
 \textbf{Carrier dependence of the adjacent possible.} If the carrier formed by
 a novelty event is removed after the event, without a successor, the
 possibilities it opened leave the frontier, and they return if the carrier is
-restored.
+restored. \status{[P]}
 \end{quote}
 A pure triggering model predicts no change in the frontier under this
-intervention, because the history of novelties is unchanged. A complete
+intervention, because the history of novelties is unchanged. In ledger terms,
+the carrier account predicts that removal moves the opened types into $L$ and
+restoration returns them to $E$, whereas urn models keep $L$ empty throughout
+(Fig.~\ref{fig:ledger}b).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{manuscript/figures/fig2_ledger_carrier.pdf}
+\caption{The possibility ledger, and the intervention that separates the
+carrier account from urn models. (a)~Pre- and post-supports $R_0$ and $R_1$
+over eight registered types. The signed deformation $\chi$ of
+Eq.~\eqref{eq:signed-kl-duality} is positive for pruning and negative for
+enabling, but zero under complete turnover, where four types are lost and four
+different types are enabled; the ledger $K$, $E$, $L$ of
+Eq.~\eqref{eq:possibility-flux-ledger} keeps these identities. (b)~Frontier
+size $|\mathcal J|$ under the carrier intervention of Section~\ref{sec:ap}. A
+novelty event forms carrier $m$ and opens $\nu_{\mathrm{C}}$ new types
+(Eq.~\eqref{eq:carrier-triggering}). In an urn model with triggering, opened
+types stay open, so $L$ is empty by construction. On the carrier account,
+removing the carrier without a successor closes those types (they enter $L$),
+and restoring it reopens them (they enter $E$). A complete mechanistic model
+of a given system may predict the same; the contrast is with phenomenological
+urn models. Schematic; no data shown.}
+% TODO(R2 item 9): add the AI-assistance disclosure (tool, version, how used).
+\label{fig:ledger}
+\end{figure} A complete
 mechanistic model of a particular system may of course predict the same as the
 carrier account; the prediction distinguishes ICP from the phenomenological
 models of the adjacent possible, not from complete-state dynamics.
 
-Molecular evolution already provides a case in which the prediction holds.
+Molecular evolution already provides a case consistent with the prediction.
 During the evolution of cortisol specificity in the ancestral glucocorticoid
 receptor, permissive substitutions were functionally neutral in isolation but
 had to be present for the large-effect function-switching mutations to be
-tolerated \citep{HarmsThornton2014Contingency}. In the terms above, the
+tolerated \citep{HarmsThornton2014Contingency} \status{[E]}. In the terms above, the
 permissive substitutions are the carrier, the set of tolerable
 function-switching mutations is the enabled set $E$, and the dependence of
-tolerance on their presence is the carrier dependence of that frontier. The
+tolerance on their presence is the carrier dependence of that frontier \status{[I]}. The
 same study found that permissive genotypes were extremely rare: a library of
 thousands of variants of the ancestral protein recovered the historical
 permissive substitutions but no alternatives, because a permissive mutation
@@ -133,7 +157,7 @@ Eq.~\eqref{eq:constraint-enablement-crossover}. Permissive substitutions
 restrict nothing measurable at the level of immediate receptor function, yet
 they enlarge the set of later functional changes; a carrier that prunes
 microstates while enlarging the role frontier is the general form of the same
-observation.
+observation \status{[I]}.
 
 \subsection{From statistics to carriers}
 
@@ -147,4 +171,5 @@ survive or are succeeded. A time-dependent triggering rate
 population of realized carriers. Making that link quantitative in one system,
 by predicting $\nu$ and its time dependence from carrier measurements before
 fitting the sequence, is the most direct way in which ICP could become an
-explanation of the adjacent possible rather than a redescription of it.
+explanation of the adjacent possible rather than a redescription of it
+\status{[P]}.
