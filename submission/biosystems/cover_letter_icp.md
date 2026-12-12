@@ -1,49 +1,71 @@
-Dear Editor-in-Chief,
+Dear Professor Igamberdiev,
 
-Please consider “The Constrained Future: A Testable Information-Constraint
-Principle for Persistent Organization” as a Hypothesis Paper in BioSystems.
+Please find the revised version of BIOSYS-D-26-01842, submitted as a Hypothesis
+Paper. The title has changed and now reads:
 
-The manuscript addresses the journal's focus on biological information,
-self-organization, artificial life, and the physical foundations of biology.
-It asks when history-dependent organization should count as physically
-effective information rather than merely as state description. Its central
-contribution is an operational carrier criterion coupled to policy- and
-horizon-indexed future laws. The paper maps the adjacent possible onto the
-novelty-bearing projection of those laws, derives a signed support deformation
-that treats pruning and enabling without conflation, and states intervention
-and representation tests capable of falsifying the proposal.
+  The Constrained Future: Testing an Information-Constraint Principle for
+  Persistence Across Carrier Replacement
 
-The manuscript does not claim that existing adjacent-possible theory proves
-ICP, that finite simulations demonstrate open-ended evolution, or that a shared
-log-determinant form establishes gravity. These are explicit prior-art and
-failure boundaries.
+I am grateful to both reviewers. Their comments changed the science of the
+paper and not only its presentation, and I have acted on every one. Full
+point-by-point responses are entered in the peer review platform; this letter
+records the two decisions behind them and one matter of length.
 
-It also directly compares the journal's recent biological-cosmological-constant
-construction (doi:10.1016/j.biosystems.2026.105816). That proposal measures a
-squared Fisher-volume expansion rate; the present hypothesis instead tests a
-signed, carrier-interventional deformation of indexed reachable supports. The
-manuscript therefore makes no priority claim for geometric expansion into the
-adjacent possible.
+Positioning. Both reviewers judged that the manuscript claimed more than
+its content established. I agree, and have withdrawn the claim rather than
+defended it. The title no longer asserts a principle. The abstract, Section 8
+and the conclusions now present ICP as an operational framework under test;
+the boxed claim that it "is a viable research principle" has been deleted, and
+the verdict table carries a new row listing what has not been shown. The
+conclusions end in Reviewer 1's own formulation: supported as a potentially
+useful framework for examining information-dependent persistence, not as a
+general biological principle with demonstrated predictive superiority. The
+name ICP is retained as a label, because a preprint, two public repositories
+and a companion manuscript already cite the work under it, and the
+Introduction now says the name is kept for the hypothesis under test.
 
-A related manuscript, “Constraint Transport and History-Dependent Successor
-Accessibility in IOTA: An Information-First Finite Local Physics Model,”
-presents an artificial-life application of IOTA and reports the primary
-computational experiments discussed as project evidence here. It is
-scientifically distinct: the related article reports reproducible interventions
-and results, whereas this manuscript formulates and audits the general
-hypothesis. The relationship and all overlapping material are disclosed.
-Permanent identifiers or the related BioSystems manuscript number will be
-supplied when available, in the arrangement approved by the editor.
+The INO1 test. Reviewer 1 asked whether the proposed experiment
+discriminates ICP from a conventional chromatin-memory model. The revision
+answers arm by arm in a new table, and reports the result rather than
+avoiding it: the two frameworks agree on six of the seven arms. The text
+states that where they agree the experiment validates the operational
+criterion and does not establish ICP as an independent principle. Four
+controls are added that separate an inherited record from re-establishment by
+restored machinery, together with a parallel ChIP arm that measures the
+per-generation retention rate rather than taking one from the literature.
 
-A separate technical manuscript on a bounded Dirac-QCA construction is cited
-only as a qualified test of the project's prospective audit method. It is not
-used as independent evidence for ICP, biological organization, or emergence of
-quantum theory; its status will likewise be disclosed.
+Length. Your presubmission advice was that the core of this theory could be
+presented in a half-length manuscript or less, and the submitted version was
+written to that instruction. The reviewers then asked for figures, a framework
+comparison, a cross-system comparison and an arm-by-arm prediction table. I
+have answered those requests mainly through display items rather than prose:
+three figures and three new tables, alongside the two tables already present.
+The body prose is now 6,060 words against the 6,059 that half of the
+presubmission draft implies, so the prose itself is exactly at the figure you
+set. Counting the three new tables as well, the revision is 55 per cent of
+that draft; counting the figure captions too, 60 per cent. Everything above
+half is display material the reviewers asked for. I would rather state that
+plainly than meet the figure by dropping content they requested, and I will
+reduce further if you would prefer it.
 
-The work is original, is not under consideration elsewhere, and uses no human
-participants or animals. Source registries, searches, analysis matrices,
-manuscript code, and the separate IOTA evidence package are publicly available
-through the repositories identified in the Data and Code Availability section.
+Three explanatory schematics are now included. BioSystems' author guide
+permits AI-assisted explanatory images with disclosure, and the earlier
+figure-free decision has been reversed accordingly. Each caption names the
+tool, its version and how it was used; the declaration of generative AI has
+been updated to match. No panel shows data, and no primary research image was
+AI-generated. Figure 3's prediction panel is labelled schematic.
+
+Bibliography gaps identified by Reviewer 2 have been filled with primary
+sources on prion inheritance, GAL transcriptional memory, transgenerational
+inheritance and the INO1 maintenance requirement, and the literature is now
+discussed critically rather than listed: constructor theory and the
+carrier-versus-signalling test of GAL memory each receive explicit treatment.
+
+The work remains original, is not under consideration elsewhere, and uses no
+human participants or animals. The disclosures in the submitted cover letter
+concerning the companion IOTA manuscript and the bounded Dirac-QCA technical
+manuscript stand unchanged; Section 7 is now explicitly reframed as an
+illustration from the companion study rather than independent validation.
 
 Sincerely,
 

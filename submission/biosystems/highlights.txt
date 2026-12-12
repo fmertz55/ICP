@@ -1,5 +1,5 @@
-- ICP defines information through causal constraints on indexed future laws.
-- The adjacent possible is a novelty projection of an ICP reachable set.
-- Signed support flux unifies pruning and enabling for nested supports.
-- Carrier replacement separates persistence from original-material identity.
-- A cross-scale pruning-to-enabling crossover supplies a falsifiable test.
+- Persistence of a physical record and of its causal role are tested separately.
+- A carrier criterion asks whether a successor still performs the original role.
+- Role equivalence is fixed by declared perturbations and a pre-frozen tolerance.
+- Removing a carrier should close the possibilities its formation opened.
+- An INO1 test is specified against a chromatin model's arm-by-arm predictions.
