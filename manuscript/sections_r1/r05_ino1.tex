@@ -21,6 +21,13 @@ roughly three to four generations; degrading Set3 together with Sfl1 caused
 rapid loss of the mark \citep{SumpEtAl2022INO1Memory}. The authors conclude
 that memory duration is governed by the number of divisions or replication
 cycles, reflecting dilution, degradation, or imperfect fidelity of inheritance.
+Retention exceeds their projected passive-dilution line, so the mark is
+actively re-incorporated rather than merely surviving \status{[E]}. The same
+study moved an 11\,bp memory recruitment sequence to the \textit{URA3} locus,
+where the mark is still established, retained for about four generations after
+Sfl1 degradation, and lost rapidly when Set3 is co-degraded
+\citep{SumpEtAl2022INO1Memory} \status{[E]}: a carrier transplantation of the
+kind named by the carrier-intervention gate.
 
 \subsection{Mapping onto the criterion}
 
@@ -35,9 +42,10 @@ mapping.
 \centering
 \small
 \caption{The persistent-carrier criterion applied to \textit{INO1}
-transcriptional memory. ``Shown'' refers to published results
-\citep{LightEtAl2010INO1,SumpEtAl2022INO1Memory}; ``untested'' marks components
-of the criterion that no published experiment yet addresses.}
+transcriptional memory. \status{[E]} marks published results
+\citep{LightEtAl2010INO1,SumpEtAl2022INO1Memory}, \status{[I]} our reading of
+them; ``untested'' marks components of the criterion that no published
+experiment yet addresses.}
 \label{tab:ino1}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth}
   >{\raggedright\arraybackslash}X
@@ -46,32 +54,33 @@ of the criterion that no published experiment yet addresses.}
 Element & Instantiation & Status \\
 \midrule
 History $m$ vs.\ $m_0$ & Prior inositol starvation vs.\ never-starved cells in the
-same current medium & Shown \\
+same current medium & \status{[E]} \\
 Future family $\Efamily$ & Distribution of \textit{INO1} re-induction times
-after re-starvation, indexed by the delay $\pi\in\Pi$ & Shown (faster
-reactivation) \\
+after re-starvation, indexed by the delay $\pi\in\Pi$ & \status{[E]}
+(faster reactivation) \\
 Constraint type & Soft: naive cells also induce, so the support is unchanged
 and the weights shift; Eq.~\eqref{eq:icp-constraint-divergence} applies
-directly & Inferred \\
-Formation & Sfl1 and pore interaction required to establish the mark & Shown \\
+directly & \status{[I]} \\
+Formation & Sfl1 and pore interaction required to establish the mark & \status{[E]} \\
 Carrier intervention & Removing writer/reader components (COMPASS, SET3C)
-abolishes the mark and faster reactivation; matched shams required & Shown,
-shams partial \\
+abolishes the mark and faster reactivation; matched shams required &
+\status{[E]}, shams partial \\
 Succession & H3K4me2 re-incorporated onto new nucleosomes for 3--4 generations
-after initiator removal & Shown for the mark \\
+after initiator removal & \status{[E]}, mark only \\
 Role equivalence $\sim$ & Successor cells whose re-induction distribution lies
-within a declared tolerance of the memory distribution & Untested across
-succession \\
+within a declared tolerance of the memory distribution & Untested; tested
+by Table~\ref{tab:arms} \\
 Role exhaustion & Mark lost after finitely many divisions while the lineage
-lives: $\Rset_C=\varnothing$ for the role, not the substrate & Shown for the
-mark \\
+lives: $\Rset_C=\varnothing$ for the role, not the substrate & \status{[E]},
+mark only \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{What the case shows and does not}
 
-The case passes formation, sufficiency, and carrier intervention for the mark,
+This case is a positive control for the criterion, not evidence for a new
+mechanism \status{[I]}. The case passes formation, sufficiency, and carrier intervention for the mark,
 and it demonstrates succession of the \emph{record} through several rounds of
 replication-coupled carrier replacement. It does not yet demonstrate
 succession of the \emph{role}. Sfl1 is itself required to express the faster
@@ -84,14 +93,97 @@ the missing experiment precise.
 
 \paragraph{Prospective test.} Establish memory, degrade Sfl1, allow
 $k=0,1,\ldots,5$ generations of latent inheritance, restore Sfl1, and measure
-re-induction after re-starvation. ICP's succession clause predicts that the
-divergence $\mathfrak C_k$ between memory and naive re-induction-time
-distributions decays with $k$ at the per-generation rate of H3K4me2 retention at
-the locus, and that degrading Set3 only during the latent interval abolishes
-$\mathfrak C_k$ while a matched sham degradation does not. If restored Sfl1
-re-establishes fast reactivation independently of the inherited mark, the
-role was not carried by the successor record and the case fails the
-succession gate.
+re-induction after re-starvation (Fig.~\ref{fig:ino1design}). A parallel ChIP
+arm measures promoter H3K4me2 in each generation of the latent window. That arm
+fixes the per-generation retention rate, which is measured here rather than
+taken from the literature: the published work reports durations, not a fitted
+rate \citep{SumpEtAl2022INO1Memory}. ICP's succession clause predicts that the
+divergence $\mathfrak C_k$ between the re-induction-time distributions of
+memory and naive-cycle cells decays with $k$ at that measured rate, whereas
+re-establishment by restored machinery predicts $\mathfrak C_k$ independent of
+$k$ \status{[P]}. If restored Sfl1 re-establishes fast reactivation
+independently of the inherited mark, the role was not carried by the successor
+record and the case fails the succession gate.
+
+Four controls separate an inherited record from re-establishment.
+Never-starved cells taken through the same degrade--restore cycle (arm~e) are
+the baseline against which $\mathfrak C_k$ is defined, so the claim is a
+difference from that cycle and not from untreated cells. Degrading Set3 during
+the latent window alone (arm~c) removes maintenance while leaving Sfl1 intact;
+the co-degradation is already published for the mark, and only the role readout
+is new. Arresting division with nocodazole during the window (arm~f) separates
+elapsed time from generations, with the same treatment applied to this memory in
+the same study \citep{SumpEtAl2022INO1Memory}. Removing the mark itself with a
+targeted demethylase (arm~g) would separate record from machinery most cleanly,
+but no budding-yeast implementation exists; it is a construct to be built, on
+the precedent of a mammalian Cas9--demethylase fusion
+\citep{KearnsEtAl2015Demethylase}, and nothing here depends on it.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Expected outcome of each arm under ICP's succession clause and under a
+nucleosome-modification model with recruited positive feedback
+\citep{DoddEtAl2007EpigeneticMemory}. $\mathfrak C_k$ is the divergence of
+Eq.~\eqref{eq:icp-constraint-divergence} between the re-induction-time
+distributions of memory and naive-cycle cells. The last column marks whether
+the predictions coincide ($=$) or can differ ($\neq$). Every entry is a
+prediction \status{[P]}.}
+\label{tab:arms}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.21\linewidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\centering\arraybackslash}p{0.03\linewidth}}
+\toprule
+Arm & ICP succession clause & Nucleosome-modification model & \\
+\midrule
+(a) Memory, no Sfl1 cycle & $\mathfrak C_0$ large & Same & $=$ \\
+\addlinespace
+(b) Sfl1 restored after $k$ generations & $\mathfrak C_k$ decays at the
+ChIP-measured retention rate & Same: feedback against dilution & $=$ \\
+\addlinespace
+(c) Set3 degraded in window & $\mathfrak C_k$ abolished & Same:
+maintenance removed & $=$ \\
+\addlinespace
+(d) Matched sham & As in (b) & Same & $=$ \\
+\addlinespace
+(e) Naive cycle & $\mathfrak C_k=0$ by definition & Same &
+$=$ \\
+\addlinespace
+(f) Division arrest & Decay tracks divisions, not time &
+Same: dilution is replication-coupled & $=$ \\
+\addlinespace
+(g) Mark removed, machinery intact & $\mathfrak C_k$ abolished: the record
+carries the role & Differs if feedback rewrites the mark & $\neq$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:arms} gives the arms side by side. The two columns agree on
+every arm but~(g), and we accept what follows: where they agree, the experiment
+validates the operational criterion and does not establish ICP as an
+independent principle \status{[I]}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{manuscript/figures/fig3_ino1_design.pdf}
+\caption{Prospective test of role succession at \textit{INO1}. (a)~Protocol:
+memory is formed by inositol starvation, cells are repressed, Sfl1 is degraded
+for a latent window of $k=0,\ldots,5$ generations and restored before
+re-starvation. A parallel ChIP arm measures promoter H3K4me2 in each
+generation, so the retention rate is measured rather than assumed. The role is
+read after Sfl1 returns, as the divergence $\mathfrak C_k$ between the
+re-induction-time distributions of memory and naive-cycle cells.
+Latent-window manipulations: Set3 degradation (arm~c), nocodazole division
+arrest (arm~f) and targeted H3K4 demethylation (arm~g, a construct to be
+built). (b)~The seven arms and the manipulation each receives.
+(c)~Predicted $\mathfrak C_k$: if the inherited record carries the role,
+$\mathfrak C_k$ tracks the retention measured in the ChIP arm and arm~(c)
+abolishes it; if not, $\mathfrak C_k$ is independent of $k$. Panel~(c) is
+schematic and not data: the decay drawn and its rate are illustrative, and no
+axis carries measured values. Figure drafted with Claude Science (Claude Opus 5.5), which wrote the matplotlib code for this schematic, and reviewed with OpenAI Astra 6.3; the author verified the content and takes responsibility for it.}
+\label{fig:ino1design}
+\end{figure}
 
 \paragraph{The ordinary rival.} Nucleosome-modification models with recruited
 positive feedback already predict that the stability of a chromatin memory is
@@ -103,8 +195,7 @@ future family in the sense of Eq.~\eqref{eq:complete-state-null}. We expect
 it to predict the outcome of the prospective test, and we do not claim that ICP
 explains \textit{INO1} memory better than chromatin dynamics does.
 
-The case is therefore a positive control for the criterion rather than
-evidence for a new mechanism. A criterion that failed to classify a known,
+A criterion that failed to classify a known,
 mechanistically understood memory correctly would be disqualified; one that
 classifies it correctly, separates record from role, and specifies the
 untested experiment has earned the right to be applied where the mechanism is
