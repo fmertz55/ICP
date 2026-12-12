@@ -3,3 +3,6 @@ tmp/
 
 # Kept out of the public repo (patent-related work)
 docs/psa_semantic_field_manuscript.pdf
+
+# Signed copies: keep locally, never publish a handwritten signature
+*_SIGNED.local.*

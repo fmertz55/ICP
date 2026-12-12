@@ -1,67 +1,63 @@
-# Submission artifacts: where they are, and what to clean up
+# Submission artifacts: layout and cleanup
 
-Written 12 December 2026, just after the BIOSYS-D-26-01842 R2 resubmission.
-Nothing here has been deleted or moved. This is a survey plus a proposed plan,
-to be carried out deliberately rather than in the middle of a submission.
+Cleanup carried out 12 December 2026, after the BIOSYS-D-26-01842 R2
+resubmission. This file records what the layout now is, what was changed, and
+what is deliberately left.
 
-## The problem
+## The layout
 
-"Submission" currently means three different things in this repository, in
-four locations, and two of them hold the only copies of material we would not
-be able to reconstruct.
+"Submission" used to mean three different things in four places. They are now
+separated, and both READMEs state the separation:
 
-| Location | Holds | Git | Keep? |
-|---|---|---|---|
-| `submission/biosystems/` | Editable source: cover letters, highlights, checklist, presubmission inquiry | tracked | Yes, this is the working source of truth |
-| `output/submission/biosystems_r1/` | The R1 package exactly as submitted, 7 Nov 2026 | **untracked** | Yes, as a frozen record |
-| `output/submission/biosystems_r2/` | The R2 package exactly as submitted, 12 Dec 2026 | **untracked** | Yes, as a frozen record |
-| `output/submission/*.zip`, `*.json`, `*.sha256` | Artifacts of the old `make submission` target, built from the pre-R1 long manuscript | tracked | Probably stale; verify before removing |
-| `output/pdf/icp_biosystems_submission.pdf` | The pre-R1 long manuscript | tracked | Historical; decide |
-| `output/pdf/icp_biosystems_revision_r1.pdf` | R1 review PDF | tracked | Yes |
-| `tmp/latex/submission/`, `tmp/pdfs/icp-submission*` | Build scratch | ignored via `tmp/` | Disposable |
+| Path | What it is | Edit? |
+|---|---|---|
+| `submission/biosystems/` | Editable sources: cover letters, highlights, checklist, presubmission inquiry | Yes |
+| `output/submission/biosystems_r1/`, `_r2/` | Frozen records of exactly what was sent, with `SHA256SUMS.txt` | No |
+| `output/pdf/` | Built PDFs, regenerable with `make` | Regenerate |
+| `tmp/` | Build scratch | Ignored by git |
 
-## The risk worth fixing first
+## What was done
 
-`biosystems_r1/` and `biosystems_r2/` are untracked. They are the only copies
-of the exact bytes sent to the journal. The `biosys-r1-submitted` tag records
-the sha256 of the R1 .tex and .pdf in its message, but not their contents, so
-if this disk fails the artifacts themselves are gone and only the hashes
-survive. Decide one of:
+1. **The frozen packages are now tracked in git.** They were untracked, which
+   meant the only copies of the exact bytes sent to the journal lived on one
+   disk, while the tags recorded merely their hashes. ~1.5 MB.
+2. **Build byproducts removed from both packages** (`.aux`, `.log`, `.out`).
+   These were never submitted; the `.tex`, `.pdf` and cover letters are
+   untouched. Verified afterwards: the R1 PDFs still match the hashes recorded
+   in the `biosys-r1-submitted` tag.
+3. **Stale July artifacts removed**: `icp_biosystems_sources.zip`, its
+   `.sha256`, and `icp_biosystems_build_manifest.json`. They were built from
+   the superseded 47-page manuscript, on a dirty tree, on a branch that no
+   longer exists. They remain in git history at commit 5ff24bf.
+4. **Makefile targets made safe and honest.**
+   - `make revision_r1` is retired and exits 1. It used to overwrite the
+     frozen R1 PDF, which is why the R2 package was built by hand.
+   - `make revision_r2` is the current paper, and writes a new file.
+   - `make submission` is renamed `make submission_july`, since it builds the
+     superseded 47-page version.
+   - `make all` no longer builds the July version.
+5. **READMEs rewritten** in `output/pdf/` and `submission/biosystems/`: current
+   paper, what is frozen, what is superseded, and the R2 figure and AI
+   disclosure policy.
+6. `.DS_Store` files removed from `output/`.
+7. **The signed declaration of interests is kept out of the public repo.** The
+   signed PDF is `declaration_of_interest_r2_SIGNED.local.pdf`, git-ignored by
+   the `*_SIGNED.local.*` rule; the unsigned source and PDF are tracked. A
+   handwritten signature in a public repository can be lifted and reused, so
+   signed copies stay local. It was never pushed.
 
-1. Track them. They are ~1.7 MB in total, which is acceptable for a record of
-   what was actually submitted. This is the recommended option.
-2. Keep them untracked but back them up outside the repository, and say where
-   in this file.
+## Left deliberately
 
-## Confusions to resolve
-
-- Two meanings of "submission": the editable sources in `submission/` and the
-  built packages in `output/submission/`. Consider renaming the latter to
-  `output/submitted/`, or the former to `submission_sources/`.
-- `make submission` builds the pre-R1 long manuscript into
-  `output/pdf/icp_biosystems_submission.pdf`. That target no longer
-  corresponds to anything live and invites mistakes. Either retire it or
-  rename it to something like `make longform`.
-- `make revision` writes to `output/pdf/icp_biosystems_revision_r1.pdf`, the
-  frozen R1 record. It must not be run. Either delete the target or point it
-  at a scratch path. The R2 package was built by hand for this reason.
-- `output/submission/icp_biosystems_sources.zip` and its manifest were built
-  by `scripts/package_icp_submission.py` for the long manuscript. Check
-  whether that script and `scripts/validate_icp_submission.py` are still
-  wanted before relying on either.
-
-## Suggested order of work
-
-1. Decide tracked vs backed-up for the r1 and r2 packages, and do it.
-2. Tag the R2 submission (see below), so both submissions have frozen records.
-3. Retire or rename the stale `make` targets.
-4. Only then delete scratch and superseded artifacts.
-
-## Outstanding commands (run in Terminal, not from a chat session)
-
-    cd /Users/douglasclark/ICP
-    git push origin main
-    git tag -a biosys-r2-submitted -m "BIOSYS-D-26-01842 revision 2 as submitted to BioSystems (12 Dec 2026)"
-    git push origin biosys-r2-submitted
-
-Pushes are blocked from the Cowork connection, so these have to be run locally.
+- **`scripts/validate_icp_submission.py` validates the wrong manuscript.** It
+  passes against `manuscript/submission_main.tex`, the superseded July
+  version, and reports its numbers (abstract 221 words, 7 keywords, 0
+  figures). Those are not the current paper's (246 words, 6 keywords, 3
+  figures). Either retarget it at `manuscript/revision_r1_main.tex` or retire
+  it; until then do not treat a PASS as a check on the live paper. The same
+  caution applies to `scripts/package_icp_submission.py`.
+- **`manuscript/sections/` and `manuscript/submission_main.tex`** are the July
+  47-page version, kept for the record and still buildable.
+- **`tmp/`** still holds old build scratch. It is git-ignored, so it is not
+  public; delete it whenever convenient.
+- The checklist said seven keywords. That was right for the July version and
+  wrong for R1 and R2, which have six; it now says six.
