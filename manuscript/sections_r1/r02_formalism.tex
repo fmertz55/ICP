@@ -5,9 +5,13 @@ This article is a critical integrative synthesis and operational proposal, not
 a systematic review. A project registry records query strata, primary-source
 checks, source notes, competing explanations, falsification criteria, and a
 claim--evidence matrix; searches were expanded adversarially whenever a field
-offered a likely redundancy account. Claims are labelled as established field
-results, project evidence, synthesis inferences, or ICP hypotheses, and project
-papers are never counted as independent replication.
+offered a likely redundancy account.
+
+\paragraph{Evidence labels.} Claims below, in text and tables, carry one of
+three labels: \status{[E]}~established in independent primary literature;
+\status{[I]}~our interpretation of such findings in ICP's terms;
+\status{[P]}~an untested prediction that could fail. Companion-project results
+are never labelled \status{[E]} or counted as independent replication.
 
 \subsection{Indexed future-law families}
 
@@ -20,6 +24,9 @@ resource declaration $C$, and horizon $\tau$, define
    \bigl(F_{t:t+\tau}\mid m,B,C\bigr):\pi\in\Pi\right\}.
  \label{eq:future-family}
 \end{equation}
+\emph{Biological reading:} for \textit{INO1}, each member of $\Efamily$ is the
+distribution of re-induction times after one re-starvation protocol $\pi$,
+given chromatin state $m$.
 The corresponding reachable support for policy $\pi$ is
 \begin{equation}
  \Rset^{\pi}_{\tau}(m)=
@@ -28,6 +35,8 @@ The corresponding reachable support for policy $\pi$ is
  \label{eq:reachable-support}
 \end{equation}
 with topology and tolerance specified for continuous spaces.
+\emph{Biological reading:} the outcomes that can occur at all, such as which
+phages a bacterial lineage survives within $\tau$.
 
 Equation~\eqref{eq:future-family} is not itself an ICP law; it is shared
 comparison language. A \emph{constraint} requires a matched contrast between
@@ -58,7 +67,10 @@ member of the future-family comparison is
 \end{equation}
 provided both laws use the same outcome space, intervention, horizon, measure,
 and coarse-graining, with the first law absolutely continuous with respect to
-the second \citep{KullbackLeibler1951Information}. This is an indexed
+the second \citep{KullbackLeibler1951Information}.
+\emph{Biological reading:} how far the re-induction-time distributions of
+previously starved and never-starved \textit{INO1} cells differ under one
+protocol. This is an indexed
 diagnostic, not the definition of ICP: the full family retains outcome
 identity, topology, interventions, and operational order that a single scalar
 discards. For a soft constraint it is the natural quantity; for a hard
@@ -71,7 +83,9 @@ and the reference law is uniform on $\Rset_x^{\mathrm{prior}}$, then
  \label{eq:iota-kl-identity}
 \end{equation}
 The direction matters: the reversed divergence is infinite under strict
-support pruning.
+support pruning. \emph{Biological reading:} the idealized size of a hard
+constraint, as when a CRISPR spacer removes one phage's lysis from equally
+weighted outcomes.
 
 \subsection{The adjacent frontier and signed possibility-space flux}
 
@@ -89,6 +103,8 @@ Kauffman's adjacent possible: types not yet actual but reachable in one step
 from the actual \citep[p.~142]{Kauffman2000Investigations}. It depends on
 $r_\ell,\pi,\tau,B,$ and $C$; changing a classifier, resource budget, or policy
 can change the set.
+\emph{Biological reading:} the receptor specificities absent from a lineage
+but one declared mutation away.
 
 For matched pre/post supports $R_0$ and $R_1$, retain the identity of the
 change rather than only its cardinality:
@@ -96,9 +112,14 @@ change rather than only its cardinality:
  K=R_0\cap R_1,\qquad E=R_1\setminus R_0,\qquad L=R_0\setminus R_1,
  \label{eq:possibility-flux-ledger}
 \end{equation}
-the retained, enabled, and lost possibilities. A signed log-volume deformation
-is $\chi(R_1:R_0):=\log[\mu(R_0)/\mu(R_1)]$. For nonempty finite uniform nested
-supports it gives the exact dual pair
+the retained, enabled, and lost possibilities. \emph{Biological reading:} for
+a permissive substitution, the specificities it opens ($E$), closes ($L$) and
+leaves unchanged ($K$).
+
+A signed log-volume deformation is $\chi(R_1:R_0):=\log[\mu(R_0)/\mu(R_1)]$.
+Equation~\eqref{eq:signed-kl-duality} is a lemma of stated scope, not a general
+result: it holds only for nonempty finite supports, one containing the other,
+carrying uniform laws. There it gives the exact dual pair
 \begin{equation}
  \chi(R_1:R_0)=
  \begin{cases}
@@ -109,10 +130,20 @@ supports it gives the exact dual pair
  \end{cases}
  \label{eq:signed-kl-duality}
 \end{equation}
-Thus $\chi>0$ denotes net contraction and $\chi<0$ net expansion. For
-non-nested supports $\chi$ is only a net-volume contrast and can vanish under
-complete identity turnover, so the ledger in
-Eq.~\eqref{eq:possibility-flux-ledger} must be reported alongside it.
+Thus $\chi>0$ denotes net contraction and $\chi<0$ net expansion.
+\emph{Biological reading:} positive when a record narrows the reachable
+responses (silencing), negative when it widens them (a permissive
+substitution).
+
+Outside this scope $\chi$ is replaced. For non-uniform laws the general
+quantity is the divergence of Eq.~\eqref{eq:icp-constraint-divergence}. For
+non-nested supports, where possibilities are gained and lost together, $\chi$ is
+only a net-volume contrast and vanishes under complete identity turnover; the
+ledger of Eq.~\eqref{eq:possibility-flux-ledger} is then the object of record
+and $\chi$ only a summary beside it. With $K$ nonempty and uniform laws the
+summary splits through the retained set, $\chi(R_1:R_0)=D_{\mathrm{KL}}(U_K\Vert
+U_{R_0})-D_{\mathrm{KL}}(U_K\Vert U_{R_1})$, separating pruning from
+enabling.
 
 This duality makes one biologically familiar pattern precise. A retained
 carrier may restrict immediate microstate options while enabling more
@@ -126,7 +157,9 @@ under the same randomized carrier intervention. Enabling-constraint and
 scaffolding accounts already anticipate this qualitative pattern
 \citep{Kauffman2014Prolegomenon,Griesemer2024Scaffolded}; it becomes an ICP
 result only if $h_\star$ is predicted from independently measured carrier
-lifetimes and confirmed on held-out systems.
+lifetimes and confirmed on held-out systems \status{[P]}.
+\emph{Biological reading:} a fate commitment that closes cell states at the
+next division but opens lineage-level roles after $h_\star$ divisions.
 
 \subsection{The persistent-carrier criterion}
 \label{sec:criterion}
@@ -150,7 +183,27 @@ the same role only relative to a declared equivalence relation
 $\sim_{\Pi,\mathcal A,B,C,\tau}$ under which replacement preserves the relevant
 future-response family. Material disjointness alone does not establish
 sameness of role; sameness of an analyst's label does not establish physical
-transport.
+transport. Box~1 makes the relation operational.
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\textbf{Box 1. Operational role equivalence.}
+Declare before any successor is measured (i)~a perturbation panel $\Pi^{\star}\subseteq\Pi$;
+(ii)~an outcome space $\mathcal A$ and horizon $\tau$; (iii)~a two-sample
+divergence $D$ between response distributions; and (iv)~a tolerance
+$\varepsilon$. A successor state $c_k$ plays the same role as $c_0$, written
+$c_k\sim c_0$, if and only if, for every $\pi\in\Pi^{\star}$ and under the same
+$B$ and $C$,
+\[
+ D\bigl(P^{\pi}_{\mathcal A}(F_{t:t+\tau}\mid c_k)\,\Vert\,
+        P^{\pi}_{\mathcal A}(F_{t:t+\tau}\mid c_0)\bigr)\le\varepsilon .
+\]
+The tolerance $\varepsilon$ is set from the divergence between independent
+biological replicates of $c_0$, measured with the same $D$ (for example their
+largest pairwise value), and frozen before successor outcomes are seen. The
+\textit{INO1} instantiation is given in Section~\ref{sec:ino1}.
+\end{minipage}}
+\end{center}
 
 \subsection{Novelty and failure tests}
 
@@ -164,3 +217,24 @@ demonstrably superior compression of intervention--response families; or a
 novel preregistered prediction. Disappearance under adequate state
 augmentation, failure of matched carrier interventions, or dependence on one
 convenient representation would lower or defeat the relevant claim.
+
+\subsection{Status of the equations}
+\label{sec:equation-status}
+
+Each numbered equation is one of three kinds.
+% R2 check: this list must name every numbered equation in the compiled PDF.
+\begin{description}
+  \item[Identities and definitions] (true by construction): Eqs.~\eqref{eq:future-family},
+  \eqref{eq:reachable-support}, \eqref{eq:iota-kl-identity},
+  \eqref{eq:possibility-flux-ledger}, \eqref{eq:signed-kl-duality} within its
+  stated scope, \eqref{eq:carrier-triggering}, and
+  \eqref{eq:complete-state-null}, the complete-state null.
+  \item[Interpretations] (a defined quantity read as a biological or
+  theoretical notion; disputable without disputing data):
+  Eq.~\eqref{eq:icp-constraint-divergence} as soft constraint,
+  Eq.~\eqref{eq:adjacent-frontier} as the adjacent possible, and
+  Eq.~\eqref{eq:bio-architecture} as the architecture of biological records.
+  \item[Predictions] (can fail on data):
+  Eq.~\eqref{eq:constraint-enablement-crossover}, with $h_\star$ forecast from
+  measured carrier lifetimes.
+\end{description}
