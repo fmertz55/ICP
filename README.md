@@ -1,8 +1,12 @@
 # ICP literature review and synthesis
 
-> **The paper:** *The Constrained Future: A Testable Information-Constraint Principle for Persistent
-> Organization* (Douglas Clark). Submitted to *BioSystems* as a Hypothesis article, November 2026; a preprint,
-> not yet peer reviewed. **[Read the PDF](output/pdf/icp_biosystems_revision_r1.pdf)** (19 pages).
+> **The paper:** *The Constrained Future: Testing an Information-Constraint Principle for
+> Persistence Across Carrier Replacement* (Douglas Clark). Hypothesis article, under review at
+> *BioSystems*; revised 12 December 2026 and not yet accepted.
+> **[Read the current PDF](output/pdf/icp_biosystems_revision_r2.pdf)** (27 pages).
+>
+> **What it claims:** ICP is a potentially useful framework for examining how information persists when its
+> carrier is replaced. It is a hypothesis under test, not an established general principle.
 >
 > Companion experiments, including the reversible "shadow" work submitted to *Complex Systems*, are in the
 > [Iota repository](https://github.com/fmertz55/iota).
@@ -23,8 +27,9 @@ uniquely selected cosmic geometry. Likewise, persistence beyond an original
 carrier does not mean existence without any physical realization.
 
 **Nomenclature is fixed:** ICP always expands to Information-Constraint
-Principle. Terms such as *proposed*, *candidate*, or *not yet established*
-describe its evidentiary status; they do not change its name. The project is
+Principle. The name is kept as a label for the hypothesis under test. Terms
+such as *proposed*, *candidate*, or *not yet established* describe its
+evidentiary status; they do not change its name. The project is
 testing whether the recurring cross-domain structure is genuinely distinct and
 what would be required to establish the principle scientifically.
 
@@ -49,15 +54,18 @@ Zipf, black-hole information, entropy, control/causal information/information
 thermodynamics, quantum records/reference frames/causal order, biological
 organization, and emergent quasiparticles.
 
-The resulting verdict is positive but graded:
+The current verdict, as stated in the revised paper (December 2026):
 
-> IOTA/ICP has real scientific legs as a coherent, falsifiable research
-> program and as an operational synthesis of persistent constraint. Bounded
-> project results demonstrate beginnings of the proposed mechanism. Existing
-> science supplies strong precedents for every major component, but it does not
-> yet establish their integration, an IOTA-to-quantum derivation, or an
-> information-first ontology. ICP is therefore a viable proposed principle and
-> research architecture, not an established fundamental law.
+> ICP is supported as a potentially useful framework for examining
+> information-dependent persistence, not as a general biological principle with
+> demonstrated predictive superiority.
+
+Existing science supplies strong precedents for every major component. It does
+not establish their integration, an IOTA-to-quantum derivation, or an
+information-first ontology. Not yet shown: role succession in a living system,
+or a prediction that the best complete-state model of the same system misses.
+This wording replaces the more strongly worded July 2026 internal assessment in
+`synthesis/viability_verdict.md`, which is kept for the record.
 
 The strongest redundancy challenge is complete-state ordinary dynamics: once
 all causally relevant physical variables, correlations, controls, resources,
@@ -68,8 +76,8 @@ state augmentation, and reasonable changes of representation.
 
 Read the current products in this order:
 
-1. `output/pdf/icp_biosystems_revision_r1.pdf` (the submitted paper)
-2. `synthesis/viability_verdict.md`
+1. `output/pdf/icp_biosystems_revision_r2.pdf` (the current paper, revised December 2026)
+2. `synthesis/viability_verdict.md` (July 2026 internal assessment; superseded where the paper differs)
 3. `manuscript/outline.md`
 4. `output/pdf/iota_icp_scientific_synthesis.pdf`
 5. `output/pdf/how_the_past_changes_what_can_happen_next.pdf` (plain-language companion, written for the earlier long version)
