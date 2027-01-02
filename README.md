@@ -1,12 +1,15 @@
 # ICP literature review and synthesis
 
-> **The paper:** *The Constrained Future: Testing an Information-Constraint Principle for
-> Persistence Across Carrier Replacement* (Douglas Clark). Hypothesis article, under review at
-> *BioSystems*; revised 12 December 2026 and not yet accepted.
-> **[Read the current PDF](output/pdf/icp_biosystems_revision_r2.pdf)** (27 pages).
+> *The Constrained Future: Testing an Information-Constraint Principle for
+> Persistence Across Carrier Replacement* by Douglas Clark is a Hypothesis Paper
+> under review at *BioSystems*.
 >
-> **What it claims:** ICP is a potentially useful framework for examining how information persists when its
-> carrier is replaced. It is a hypothesis under test, not an established general principle.
+> **[R3 working draft](output/pdf/icp_biosystems_revision_r3.pdf)** · 29 December 2026 · Unsubmitted
+>
+> [Last submitted manuscript](output/submission/biosystems_r2/icp_constrained_future_r2.pdf) · 12 December 2026
+>
+> The paper asks whether a successor preserves the original response when its
+> physical carrier changes. ICP remains a hypothesis.
 >
 > Companion experiments, including the reversible "shadow" work submitted to *Complex Systems*, are in the
 > [Iota repository](https://github.com/fmertz55/iota).
@@ -54,29 +57,26 @@ Zipf, black-hole information, entropy, control/causal information/information
 thermodynamics, quantum records/reference frames/causal order, biological
 organization, and emergent quasiparticles.
 
-The current verdict, as stated in the revised paper (December 2026):
+The December working draft distinguishes three observations at yeast
+*INO1*. A molecular mark may remain, past experience may remain detectable,
+and the response may still resemble its original form. The last comparison
+requires a fixed functional reference. Sections 6.3–6.4 propose an uncertainty
+rule and a conditional forecast. The full succession test remains open.
 
-> ICP is supported as a potentially useful framework for examining
-> information-dependent persistence, not as a general biological principle with
-> demonstrated predictive superiority.
+The earlier IOTA, Shadow and Relay results illustrate recovery after an
+interruption, dependence on the reader, and the risk of mistaking censored
+lifetimes for successful predictions. These simulations cannot establish
+biological succession. Section 7 includes the inconclusive follow-up.
 
-Existing science supplies strong precedents for every major component. It does
-not establish their integration, an IOTA-to-quantum derivation, or an
-information-first ontology. Not yet shown: role succession in a living system,
-or a prediction that the best complete-state model of the same system misses.
-This wording replaces the more strongly worded July 2026 internal assessment in
-`synthesis/viability_verdict.md`, which is kept for the record.
-
-The strongest redundancy challenge is complete-state ordinary dynamics: once
-all causally relevant physical variables, correlations, controls, resources,
-boundaries, and laws are included, no additional historical variable may
-remain. ICP earns distinct physical content only through a new invariant,
-compression, prohibition, or prediction that survives carrier intervention,
-state augmentation, and reasonable changes of representation.
+A complete physical account already includes every route by which the
+history can affect the present. Section 9 therefore proposes comparison
+with available mechanisms on held-out responses, measurement cost and transfer.
+No advantage has been established. The earlier July assessment in
+`synthesis/viability_verdict.md` remains available for historical context.
 
 Read the current products in this order:
 
-1. `output/pdf/icp_biosystems_revision_r2.pdf` (the current paper, revised December 2026)
+1. `output/pdf/icp_biosystems_revision_r3.pdf` (working draft) and the [build notes](submission/biosystems/README.md)
 2. `synthesis/viability_verdict.md` (July 2026 internal assessment; superseded where the paper differs)
 3. `manuscript/outline.md`
 4. `output/pdf/iota_icp_scientific_synthesis.pdf`

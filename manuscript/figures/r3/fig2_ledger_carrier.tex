@@ -1,0 +1,53 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{163952}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{rust}{HTML}{A43D13}
+\definecolor{pale}{HTML}{E5F3EF}
+\definecolor{sand}{HTML}{FBECE1}
+\definecolor{fog}{HTML}{ECF1F5}
+\definecolor{edge}{HTML}{A1B4C1}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,draw=navy,text=navy,
+ every node/.style={font=\sffamily\small,inner sep=0pt,align=center},
+ head/.style={anchor=west,font=\sffamily\bfseries\small},
+ lefttext/.style={anchor=west},
+ flow/.style={-{Stealth[length=4pt]},line width=.8pt}]
+
+\node[head] at (0,6) {A \quad Equal counts can conceal complete turnover};
+\foreach \x/\i in {104/1,143/2,182/3,221/4,260/5,299/6,338/7,377/8}{
+ \node at (\x,24) {Type \i};
+ \ifnum\i<5
+  \fill[rust] (\x-13,36) rectangle ++(26,14);
+  \draw[edge] (\x-13,59) rectangle ++(26,14);
+ \else
+  \draw[edge] (\x-13,36) rectangle ++(26,14);
+  \fill[teal] (\x-13,59) rectangle ++(26,14);
+ \fi}
+\node[lefttext] at (3,43) {Before};
+\node[lefttext] at (3,66) {After};
+\node[lefttext] at (3,86) {Net change 0};
+\node[text=rust] at (163,86) {Lost $\{1,2,3,4\}$};
+\node[text=teal] at (319,86) {Enabled $\{5,6,7,8\}$};
+\draw[edge] (0,102)--(410,102);
+\node[head] at (0,118) {B \quad Track a named type while the novelty history stays fixed};
+\foreach \x/\name in {182/Present,273/Removed,364/Restored}{
+ \node at (\x,144) {\name};
+ \fill[fog] (\x-41,156) rectangle ++(82,26);
+ \node at (\x,169) {Open};
+}
+\node[lefttext] at (3,144) {Candidate carrier};
+\node[lefttext] at (3,169) {History-only model};
+\node[lefttext] at (3,204) {Sole carrier model};
+\foreach \x in {182,364}{
+ \fill[pale] (\x-41,191) rectangle ++(82,26);
+ \node[text=teal] at (\x,204) {Open};
+}
+\fill[sand] (232,191) rectangle ++(82,26);
+\node[text=rust] at (273,204) {Closed};
+\node[lefttext] at (3,236) {If a second route survives removal, the type may stay open in both models.};
+
+\end{tikzpicture}
+\end{document}

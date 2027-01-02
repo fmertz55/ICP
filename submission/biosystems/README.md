@@ -4,53 +4,52 @@ Manuscript BIOSYS-D-26-01842, *The Constrained Future: Testing an
 Information-Constraint Principle for Persistence Across Carrier Replacement*,
 Hypothesis article. Revision 2 was resubmitted on 12 December 2026.
 
-## Where things are
+R3 is the unsubmitted working draft of 29 December. Revision numbers in
+this repository count the first submission as R1.
 
-Three different things used to be called "submission". They are now kept
-apart:
+## Working files
 
-| Path | What it is |
+| Location from the repository root | Contents |
 |---|---|
-| `submission/biosystems/` (here) | **Editable sources**: cover letters, highlights, checklist, presubmission inquiry. Edit these. |
-| `output/submission/biosystems_r1/`, `_r2/` | **Frozen records** of exactly what was sent to the journal, with `SHA256SUMS.txt`. Do not edit. |
-| `output/pdf/` | **Built PDFs**, regenerable with `make`. |
+| `manuscript/revision_r1_main.tex` and `manuscript/sections_r1/` | Editable paper. The filenames are historical. |
+| `manuscript/figures/r3/` | Three editable TikZ diagrams and vector PDFs |
+| `library/references.bib` | Source bibliography |
+| `submission/biosystems/` | Editable R3 cover letter, highlights and [checklist](submission_checklist.md) |
+| `output/pdf/icp_biosystems_revision_r3.pdf` | Current line-numbered proof |
+| `output/submission/biosystems_r3/` | Generated standalone manuscript, proof, figures, highlights, cover letter and checksums |
 
-Manuscript sources live in `manuscript/revision_r1_main.tex` and
-`manuscript/sections_r1/`; figures in `manuscript/figures/`.
+Keep reviewer correspondence and signed documents private. The earlier
+letters `cover_letter_icp.md` (R2) and `cover_letter_icp_r1_submitted.md`
+(R1) are historical.
 
-## Files here
+## Build and verification
 
-- `cover_letter_icp.md` — current (R2) cover letter
-- `cover_letter_icp_r1_submitted.md` — the R1 letter, as submitted
-- `highlights.txt` — five highlights, each within Elsevier's 85 characters
-- `submission_checklist.md` — administrative checklist
-- `presubmission_inquiry.md` — the July 2026 inquiry to the Editor-in-Chief
+Run `make revision_r3` from the repository root with Python 3 and Tectonic
+on PATH. The builder compiles the diagrams, expands the sections, builds the
+bibliography and compiles the resulting single TeX file with only its three
+figure PDFs in a fresh directory. It compares cross-references and checks
+the figure, table and equation counts, layout warnings, abstract and highlights.
+Use the flat proof to locate the revised passages. Recheck page and line
+references in the private response after any change.
 
-## Build
+    cd output/submission/biosystems_r3
+    shasum -a 256 -c SHA256SUMS.txt
 
-    make revision_r2     # current paper -> output/pdf/icp_biosystems_revision_r2.pdf
+The R1 and R2 submission directories are frozen. `make revision_r2` verifies
+the existing R2 checksums. The R1 checksums for the submitted manuscript
+are in the annotation of tag `biosys-r1-submitted`. The build target
+`revision_r1` remains retired. `make submission_july` and its validators
+apply only to the superseded July manuscript.
 
-`make revision_r1` is retired and exits with an error: it used to overwrite the
-frozen R1 PDF. To rebuild R1, check out tag `biosys-r1-submitted`.
-`make submission_july` builds the superseded 47-page July version.
+## Figures and disclosure
 
-## Figures and AI disclosure
+R1 was figure-free. R2 introduced three explanatory schematics. R3 replaces
+them and identifies the tool used to prepare the TikZ code in each caption
+and in the general AI statement. The examples are hypothetical. The figure
+files contain no primary research images.
 
-R1 was figure-free. R2 includes three explanatory schematics. BioSystems'
-author guide permits AI-assisted *explanatory* images (flow charts, timelines,
-schematic conceptual illustrations, experimental workflow diagrams) when they
-are disclosed in each caption and in the general AI declaration, and prohibits
-only AI-generated or AI-altered primary research images and graphical
-abstracts. No figure here shows data. Each caption names the tool, its version
-and how it was used, and the declaration of generative AI in
-`manuscript/revision_r1_main.tex` matches. Any graphical abstract must be drawn
-without generative AI.
+## Standalone source
 
-## Format
-
-The source is submission-neutral rather than dependent on a publisher class.
-BioSystems permits a consistent reference style at initial submission and
-accepts editable LaTeX sources. The submitted manuscript is a single flattened
-`.tex` with the bibliography inlined, so no `.bbl` or `.bib` is uploaded. On
-acceptance, migrate the same content to the then-current Elsevier production
-template if requested.
+Keep `icp_constrained_future_r3.tex` and the three matching R3 figure PDFs
+in one directory. The bibliography is embedded. No external bibliography
+file or repository checkout is needed to compile this source.

@@ -5,9 +5,9 @@ BUILD := tmp/latex
 OUT := output/pdf
 SUBMISSION_OUT := output/submission
 
-.PHONY: all technical lay revision_r1 revision_r2 submission_july clean
+.PHONY: all technical lay revision_r1 revision_r2 revision_r3 submission_july clean
 
-all: technical lay revision_r2
+all: technical lay revision_r3
 
 technical:
 	mkdir -p $(BUILD)/technical $(OUT)
@@ -33,15 +33,15 @@ lay:
 # frozen record of what was submitted on 7 Nov 2026 (tag biosys-r1-submitted).
 revision_r1:
 	@echo "'make revision_r1' is retired: it would overwrite the frozen R1 PDF."
-	@echo "Use 'make revision_r2'. To rebuild R1, check out tag biosys-r1-submitted."
+	@echo "Use 'make revision_r3'. To rebuild R1, check out tag biosys-r1-submitted."
 	@exit 1
 
-# Current revision (R2, submitted 12 Dec 2026). Writes a new file; overwrites
-# nothing that is a submitted record.
+# R2 is a submitted record. Verify the frozen files without rebuilding them.
 revision_r2:
-	mkdir -p $(BUILD)/revision_r2 $(OUT)
-	$(LATEXMK) $(LATEXFLAGS) -outdir=$(BUILD)/revision_r2 manuscript/revision_r1_main.tex
-	cp $(BUILD)/revision_r2/revision_r1_main.pdf $(OUT)/icp_biosystems_revision_r2.pdf
+	cd $(SUBMISSION_OUT)/biosystems_r2 && shasum -a 256 -c SHA256SUMS.txt
+
+revision_r3:
+	$(PYTHON) scripts/build_biosystems_r3.py
 
 clean:
 	$(LATEXMK) -C -outdir=$(BUILD)/technical manuscript/technical_main.tex

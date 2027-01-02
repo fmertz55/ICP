@@ -1,18 +1,16 @@
 # Manuscript PDFs
 
-This folder holds **built PDFs, which are regenerable** from `make`. The
-**frozen record of what was actually sent to the journal** is not here: it is
-in `../submission/biosystems_r1/` and `../submission/biosystems_r2/`, with
-checksums.
+**[R3 working draft](icp_biosystems_revision_r3.pdf)** of *The Constrained Future*
+was prepared on 29 December 2026. It has not been submitted. Run
+`make revision_r3` to rebuild it from the repository root. This PDF is
+identical to the standalone proof in `../submission/biosystems_r3/`.
 
-**Current paper:** `icp_biosystems_revision_r2.pdf` — *The Constrained Future:
-Testing an Information-Constraint Principle for Persistence Across Carrier
-Replacement*, 27 pages, the revision resubmitted to BioSystems (Hypothesis
-article, BIOSYS-D-26-01842) on 12 December 2026. Rebuild with
-`make revision_r2`. The copy submitted to the journal is
-`../submission/biosystems_r2/icp_constrained_future_r2.pdf`, SHA-256
-`340a9bd3e4fc8ee4b339f887198f8ff51cb6745c59f9cd3ffe04025168e922f5`; it is the same text, built from a
-flattened single-file source, so its line breaks differ by one line.
+**Last submission** to BioSystems (BIOSYS-D-26-01842) was R2 on 12 December
+2026. The journal copy is
+[`icp_constrained_future_r2.pdf`](../submission/biosystems_r2/icp_constrained_future_r2.pdf),
+SHA-256 `340a9bd3e4fc8ee4b339f887198f8ff51cb6745c59f9cd3ffe04025168e922f5`.
+Run `make revision_r2` to verify the frozen package. The earlier build in
+this folder, `icp_biosystems_revision_r2.pdf`, differs slightly in line breaks.
 
 ## Superseded, kept for the record
 

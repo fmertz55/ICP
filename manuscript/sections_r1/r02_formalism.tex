@@ -1,18 +1,11 @@
 \section{Formalism}
 \label{sec:formalism}
 
-This article is a critical integrative synthesis and operational proposal, not
-a systematic review. A project registry records query strata, primary-source
-checks, source notes, competing explanations, falsification criteria, and a
-claim--evidence matrix; searches were expanded adversarially whenever a field
-offered a likely redundancy account.
-
-\paragraph{Evidence labels.} Claims below, in text and tables, carry one of
-three labels: \status{[E]}~established in independent primary literature;
-\status{[I]}~our interpretation of such findings in ICP's terms;
-\status{[P]}~an untested prediction that could fail. Companion-project results
-are never labelled \status{[E]} or counted as independent replication.
-
+This critical synthesis draws on a project registry of primary sources,
+competing explanations and falsification criteria. We use \status{[E]} for
+established findings in independent literature, \status{[I]} for our
+interpretations and \status{[P]} for untested predictions. Results from
+companion projects are identified separately.
 \subsection{Indexed future-law families}
 
 For a candidate retained state or record $m$, intervention family $\Pi$,
@@ -24,8 +17,8 @@ resource declaration $C$, and horizon $\tau$, define
    \bigl(F_{t:t+\tau}\mid m,B,C\bigr):\pi\in\Pi\right\}.
  \label{eq:future-family}
 \end{equation}
-\emph{Biological reading:} for \textit{INO1}, each member of $\Efamily$ is the
-distribution of re-induction times after one re-starvation protocol $\pi$,
+\emph{Biological reading.} For \textit{INO1}, each member of $\Efamily$ is the
+distribution of re-induction times under one challenge $\pi$,
 given chromatin state $m$.
 The corresponding reachable support for policy $\pi$ is
 \begin{equation}
@@ -35,19 +28,18 @@ The corresponding reachable support for policy $\pi$ is
  \label{eq:reachable-support}
 \end{equation}
 with topology and tolerance specified for continuous spaces.
-\emph{Biological reading:} the outcomes that can occur at all, such as which
+\emph{Biological reading.} The outcomes that can occur at all, such as which
 phages a bacterial lineage survives within $\tau$.
 
-Equation~\eqref{eq:future-family} is not itself an ICP law; it is shared
-comparison language. A \emph{constraint} requires a matched contrast between
+Equation~\eqref{eq:future-family} provides a common language for comparisons. A \emph{constraint} requires a matched contrast between
 families, for example a history-formed carrier $m$ and a reference $m_0$
-prepared with the same declared ordinary state variables and resources:
+prepared with the same declared ordinary state variables and resources.
 \begin{itemize}
-  \item a \textbf{hard constraint} changes reachable support on a common path
-  or outcome space;
-  \item a \textbf{soft constraint} changes weights while support may remain
-  fixed; and
-  \item an \textbf{operational constraint} changes a reachability or
+  \item A \textbf{hard constraint} changes reachable support on a common path
+  or outcome space.
+  \item A \textbf{soft constraint} changes weights while support may remain
+  fixed.
+  \item An \textbf{operational constraint} changes a reachability or
   convertibility preorder under the same allowed operations.
 \end{itemize}
 
@@ -68,13 +60,10 @@ member of the future-family comparison is
 provided both laws use the same outcome space, intervention, horizon, measure,
 and coarse-graining, with the first law absolutely continuous with respect to
 the second \citep{KullbackLeibler1951Information}.
-\emph{Biological reading:} how far the re-induction-time distributions of
+\emph{Biological reading.} How far the re-induction-time distributions of
 previously starved and never-starved \textit{INO1} cells differ under one
-protocol. This is an indexed
-diagnostic, not the definition of ICP: the full family retains outcome
-identity, topology, interventions, and operational order that a single scalar
-discards. For a soft constraint it is the natural quantity; for a hard
-constraint it has an exact support specialization. If the post-intervention
+protocol. The full family retains information about outcome identity and
+interventions that a single scalar discards. If the post-intervention
 law is uniform on $\Rset_x^{\mathrm{post}}\subseteq\Rset_x^{\mathrm{prior}}$
 and the reference law is uniform on $\Rset_x^{\mathrm{prior}}$, then
 \begin{equation}
@@ -82,8 +71,8 @@ and the reference law is uniform on $\Rset_x^{\mathrm{prior}}$, then
  =\log\frac{|\Rset_x^{\mathrm{prior}}|}{|\Rset_x^{\mathrm{post}}|}.
  \label{eq:iota-kl-identity}
 \end{equation}
-The direction matters: the reversed divergence is infinite under strict
-support pruning. \emph{Biological reading:} the idealized size of a hard
+The reversed divergence is infinite under strict
+support pruning. \emph{Biological reading.} The idealized size of a hard
 constraint, as when a CRISPR spacer removes one phage's lysis from equally
 weighted outcomes.
 
@@ -99,26 +88,26 @@ roles, and let $\mathcal V_t^\ell$ be the types actualized by time $t$. Define
  \label{eq:adjacent-frontier}
 \end{equation}
 When $\tau$ is one registered transition, this is the novelty-bearing sector of
-Kauffman's adjacent possible: types not yet actual but reachable in one step
+Kauffman's adjacent possible, comprising types still unrealized but reachable in one step
 from the actual \citep[p.~142]{Kauffman2000Investigations}. It depends on
-$r_\ell,\pi,\tau,B,$ and $C$; changing a classifier, resource budget, or policy
+$r_\ell,\pi,\tau,B,$ and $C$. Changing a classifier, resource budget, or policy
 can change the set.
-\emph{Biological reading:} the receptor specificities absent from a lineage
+\emph{Biological reading.} The receptor specificities absent from a lineage
 but one declared mutation away.
 
 For matched pre/post supports $R_0$ and $R_1$, retain the identity of the
-change rather than only its cardinality:
+change through three sets,
 \begin{equation}
  K=R_0\cap R_1,\qquad E=R_1\setminus R_0,\qquad L=R_0\setminus R_1,
  \label{eq:possibility-flux-ledger}
 \end{equation}
-the retained, enabled, and lost possibilities. \emph{Biological reading:} for
+the retained, enabled, and lost possibilities. \emph{Biological reading.} For
 a permissive substitution, the specificities it opens ($E$), closes ($L$) and
 leaves unchanged ($K$).
 
-A signed log-volume deformation is $\chi(R_1:R_0):=\log[\mu(R_0)/\mu(R_1)]$.
+For counting measure $\mu$, the signed log-volume change is $\chi(R_1:R_0):=\log[\mu(R_0)/\mu(R_1)]$.
 Equation~\eqref{eq:signed-kl-duality} is a lemma of stated scope, not a general
-result: it holds only for nonempty finite supports, one containing the other,
+result. It holds only for nonempty finite supports, one containing the other,
 carrying uniform laws. There it gives the exact dual pair
 \begin{equation}
  \chi(R_1:R_0)=
@@ -131,15 +120,15 @@ carrying uniform laws. There it gives the exact dual pair
  \label{eq:signed-kl-duality}
 \end{equation}
 Thus $\chi>0$ denotes net contraction and $\chi<0$ net expansion.
-\emph{Biological reading:} positive when a record narrows the reachable
+\emph{Biological reading.} Positive when a record narrows the reachable
 responses (silencing), negative when it widens them (a permissive
 substitution).
 
-Outside this scope $\chi$ is replaced. For non-uniform laws the general
-quantity is the divergence of Eq.~\eqref{eq:icp-constraint-divergence}. For
+For non-uniform laws use Eq.~\eqref{eq:icp-constraint-divergence} where defined
+or the finite-bin distance of Box~1. For
 non-nested supports, where possibilities are gained and lost together, $\chi$ is
-only a net-volume contrast and vanishes under complete identity turnover
-(Fig.~\ref{fig:ledger}a); the
+only a net-volume contrast and vanishes under equal-volume identity turnover
+(Fig.~\ref{fig:ledger}A). The
 ledger of Eq.~\eqref{eq:possibility-flux-ledger} is then the object of record
 and $\chi$ only a summary beside it. With $K$ nonempty and uniform laws the
 summary splits through the retained set, $\chi(R_1:R_0)=D_{\mathrm{KL}}(U_K\Vert
@@ -156,111 +145,90 @@ long-horizon role types,
 \end{equation}
 under the same randomized carrier intervention. Enabling-constraint and
 scaffolding accounts already anticipate this qualitative pattern
-\citep{Kauffman2014Prolegomenon,Griesemer2024Scaffolded}; it becomes an ICP
+\citep{Kauffman2014Prolegomenon,Griesemer2024Scaffolded}. It becomes an ICP
 result only if $h_\star$ is predicted from independently measured carrier
 lifetimes and confirmed on held-out systems \status{[P]}.
-\emph{Biological reading:} a fate commitment that closes cell states at the
+\emph{Biological reading.} A fate commitment that closes cell states at the
 next division but opens lineage-level roles after $h_\star$ divisions.
 
 \subsection{The persistent-carrier criterion}
 \label{sec:criterion}
 
-A proposed informational carrier $M$ passes the ICP criterion only if four
-gates are met:
-\begin{description}
-  \item[Formation.] Controlled histories create the candidate distinction.
-  \item[Sufficiency.] The distinction is sufficient for the declared future-law
-  family to a frozen error tolerance.
-  \item[Carrier intervention.] Ablating, replacing, transplanting, or scrambling
-  the proposed carrier changes a preregistered component of the future family,
-  while matched shams and resource controls do not.
-  \item[Robustness.] The result survives adequate state augmentation and
-  reasonable representation, partition, and coarse-graining changes, or its
-  representation dependence is stated as a boundary.
-\end{description}
-Persistence across carrier succession adds one further demand. Let
-$c_0,c_1,\ldots$ be physical realizations at successive times. They instantiate
-the same role only relative to a declared equivalence relation
-$\sim_{\Pi,\mathcal A,B,C,\tau}$ under which replacement preserves the relevant
-future-response family. Material disjointness alone does not establish
-sameness of role; sameness of an analyst's label does not establish physical
-transport. Box~1 and Fig.~\ref{fig:recordrole} make the relation operational.
+Four requirements govern attribution to a carrier. Controlled histories must
+form the distinction. Its state must predict the declared responses within a
+specified error budget given the common context. Manipulating it must change a
+registered response beyond matched shams. These results must survive plausible
+additional state variables and changes of representation, or be restricted to
+the conditions in which they hold. Succession also requires evidence of
+replacement and a comparison to the original function
+(Fig.~\ref{fig:recordrole}).
 
 \begin{center}
 \fbox{\begin{minipage}{0.94\linewidth}
-\textbf{Box 1. Operational role equivalence.}
-Declare before any successor is measured (i)~a perturbation panel $\Pi^{\star}\subseteq\Pi$;
-(ii)~an outcome space $\mathcal A$ and horizon $\tau$; (iii)~a two-sample
-divergence $D$ between response distributions; and (iv)~a tolerance
-$\varepsilon$. A successor state $c_k$ plays the same role as $c_0$, written
-$c_k\sim c_0$, if and only if, for every $\pi\in\Pi^{\star}$ and under the same
-$B$ and $C$,
+\textbf{Box 1. Functional similarity to a fixed reference.}
+For each condition $\pi$ in a prespecified panel $\Pi^\star$, fix the
+outcome bins, horizon, observation method, resources and margin
+$\varepsilon_\pi$. Let $R^\pi$ be the original response law, $S_k^\pi$
+the response at stage $k$ and $N_k^\pi$ the corresponding
+control without the inducing history. On these bins use total variation
+$\TV(P,Q)=\tfrac12\sum_j |P_j-Q_j|$. Report
 \[
- D\bigl(P^{\pi}_{\mathcal A}(F_{t:t+\tau}\mid c_k)\,\Vert\,
-        P^{\pi}_{\mathcal A}(F_{t:t+\tau}\mid c_0)\bigr)\le\varepsilon .
+ M_k^\pi=\TV(S_k^\pi,N_k^\pi),\qquad
+ D_k^\pi=\TV(S_k^\pi,R^\pi).
 \]
-The tolerance $\varepsilon$ is set from the divergence between independent
-biological replicates of $c_0$, measured with the same $D$ (for example their
-largest pairwise value), and frozen before successor outcomes are seen. The
-\textit{INO1} instantiation is given in Section~\ref{sec:ino1}.
+$M$ measures residual history dependence and $D$ measures functional drift.
+The response is sufficiently similar at $k$ if $D_k^\pi\leq\varepsilon_\pi$
+for every $\pi$. A single violation fails this requirement. Use the same
+$R^\pi$ at every $k$. Report the uncertainty rule alongside the margin
+(Section~\ref{sec:ino1}).
 \end{minipage}}
 \end{center}
 
-\begin{figure}[tbp]
+TV bounds the change in probability of every event defined by the bins.
+A threshold on it need not be transitive, even though TV itself is symmetric. For example, successive
+early-response probabilities of $0.8,0.7,0.6$ change by $0.1$ per step
+but by $0.2$ overall. Equation~\eqref{eq:icp-constraint-divergence}
+remains a directional diagnostic where defined. A response can resemble
+$R^\pi$ even if the control also moves towards it. Evidence of an original
+history effect, its continued detectability and causal attribution are
+separate requirements for a claim of role succession.
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{manuscript/figures/fig1_record_role.pdf}
-\caption{Record and role are tested separately across carrier succession.
-(a)~A controlled history $H$ forms a candidate carrier $c_0$, which must pass
-the four gates of Section~\ref{sec:criterion}. Successive realizations
-$c_1,c_2,\ldots$ are progressively disjoint in material (dark, original; light,
-replacement). The record track asks whether the distinction is physically
-present and is measured directly, for example by ChIP; the role track asks
-whether the realization still shifts the registered future-response family,
-and stays open (?) until the role test is run. (b)~The role test of Box~1: a
-successor $c_k$ is role-equivalent to $c_0$ if, for every perturbation $\pi$ in
-the declared panel $\Pi^{\star}$, the divergence $D$ between their response
-distributions is within the frozen tolerance $\varepsilon$. The role signal
-$\mathfrak C$ is the divergence from a matched reference history $m_0$
-(Eq.~\eqref{eq:icp-constraint-divergence}). (c)~The four joint outcomes. Only
-role succession passes the succession gate; an inert record fails it, and a
-role that persists without the record shows that the carrier was
-misidentified. Schematic; no data shown. Figure drafted with Claude Science
-(Claude Opus 5.5), which wrote the matplotlib code for this schematic, and
-reviewed with OpenAI Astra 6.3; the author verified the content and takes
-responsibility for it.}
+\includegraphics[width=\linewidth]{manuscript/figures/r3/fig1_record_role.pdf}
+\caption{A physical record, a detectable history and a preserved response
+are distinct observations. The two comparisons share the same successor.
+A fixed reference exposes cumulative drift that can pass a sequence of local
+checks. The examples use hypothetical population probabilities without sampling error. Explanatory schematic drawn in \texttt{TikZ} using code prepared with
+OpenAI Codex (GPT-6).}
 \label{fig:recordrole}
 \end{figure}
 
+\FloatBarrier
 \subsection{Novelty and failure tests}
 
-The strongest null is complete-state ordinary dynamics: once every causally
-relevant variable, law, input, boundary, and control is included, there is no
-additional historical variable. ICP earns distinct content only by delivering
-at least one of the following beyond the best native model: a minimal
-sufficient physically embodied equivalence class; a representation-stable
-carrier-succession invariant; a new impossibility or conversion result; a
-demonstrably superior compression of intervention--response families; or a
-novel preregistered prediction. Disappearance under adequate state
-augmentation, failure of matched carrier interventions, or dependence on one
-convenient representation would lower or defeat the relevant claim.
-
+A test of a named carrier can fail even if some other state carries the
+history. The framework earns predictive value if its carrier description
+improves forecasts on withheld interventions, transfers between systems or
+uses fewer measurements for a specified accuracy against a feasible rival.
+An ideal complete physical description sets a logical limit
+(Sections~\ref{sec:audit}--\ref{sec:path}).
 \subsection{Status of the equations}
 \label{sec:equation-status}
 
-Each numbered equation is one of three kinds.
-% R2 check: this list must name every numbered equation in the compiled PDF.
+The numbered equations have three uses.
+% Keep the equation inventory synchronized with the numbered displays.
 \begin{description}
-  \item[Identities and definitions] (true by construction): Eqs.~\eqref{eq:future-family},
+  \item[Identities and definitions] Eqs.~\eqref{eq:future-family},
   \eqref{eq:reachable-support}, \eqref{eq:iota-kl-identity},
   \eqref{eq:possibility-flux-ledger}, \eqref{eq:signed-kl-duality} within its
   stated scope, \eqref{eq:carrier-triggering}, and
-  \eqref{eq:complete-state-null}, the complete-state null.
-  \item[Interpretations] (a defined quantity read as a biological or
-  theoretical notion; disputable without disputing data):
-  Eq.~\eqref{eq:icp-constraint-divergence} as soft constraint,
+  \eqref{eq:complete-state-null}, conditional on completeness.
+  \item[Interpretations] Eq.~\eqref{eq:icp-constraint-divergence} as soft constraint,
   Eq.~\eqref{eq:adjacent-frontier} as the adjacent possible, and
   Eq.~\eqref{eq:bio-architecture} as the architecture of biological records.
-  \item[Predictions] (can fail on data):
+  \item[Predictions]
   Eq.~\eqref{eq:constraint-enablement-crossover}, with $h_\star$ forecast from
-  measured carrier lifetimes.
+  measured carrier lifetimes, and the conditional mixture forecast in
+  Eq.~\eqref{eq:mixture}. Its distance identities follow algebraically.
 \end{description}

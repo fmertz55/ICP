@@ -1,0 +1,1630 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{graphicx}
+\usepackage{placeins}
+\DeclareMathOperator{\TV}{TV}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lineno}
+\usepackage{setspace}
+
+\definecolor{icpnavy}{HTML}{183B56}
+\definecolor{icpteal}{HTML}{2B6F77}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=icpnavy,
+  citecolor=icpteal,
+  urlcolor=icpteal,
+  pdftitle={The Constrained Future: Testing an Information-Constraint Principle for Persistence Across Carrier Replacement},
+  pdfauthor={Douglas Clark},
+  pdfsubject={BioSystems hypothesis paper, revision 3},
+  pdfkeywords={information constraint, adjacent possible, constraint closure, epigenetic memory, carrier succession, persistent organization, relative entropy}
+}
+
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\emergencystretch=2em
+\onehalfspacing
+\renewcommand{\topfraction}{0.87}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.83}
+\widowpenalty=6000
+\clubpenalty=6000
+
+\newcommand{\ICP}{\textsc{ICP}}
+\newcommand{\IOTA}{\textsc{IOTA}}
+\newcommand{\Efamily}{\mathcal{E}_{\tau}}
+\newcommand{\Rset}{\mathcal{R}}
+\newcommand{\status}[1]{\textsf{#1}}
+
+\title{\textbf{The Constrained Future}\\
+\large Testing an Information-Constraint Principle for Persistence Across Carrier Replacement}
+\author{Douglas Clark\\
+\small Independent Researcher\\
+\small Corresponding author: \href{mailto:clarkdd@gmail.com}{clarkdd@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Article type:} Hypothesis Paper
+
+\begin{abstract}
+When a biological record survives cell division, how much of its original
+function survives with it? A response can still reveal a cell's history even
+after its timing has changed substantially. We propose the Information-Constraint
+Principle (ICP) as a hypothesis about persistence of a causal role across
+replacement of its physical carrier. Building on constraint closure, computational
+mechanics and semantic information, we specify two comparisons under the same
+interventions. Distance from a matched naive population measures residual
+memory. Distance from the original response measures functional drift. We
+apply this distinction to transcriptional memory at the yeast \textit{INO1}
+locus. Published work shows that promoter H3K4 dimethylation can persist for
+several divisions after loss of an initiating factor. Whether the original
+reactivation response survives that interval remains open. We propose a
+reference-based similarity test and distinguish recovery from continuous
+maintenance. A two-state example shows why molecular retention and relative
+entropy can decay at different rates even with linear mixing. Under explicit
+assumptions, independently estimated retention predicts the full
+response distribution. Companion simulations illustrate how the choice of
+reader and observation horizon limits inference. The proposed criterion
+organizes tests of carrier succession. Its predictive value relative to
+available mechanistic models and its transfer across biological systems
+remain unestablished.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information constraint; adjacent possible;
+constraint closure; epigenetic memory; carrier succession; persistent
+organization
+
+\linenumbers
+
+\section{The persistence problem}
+
+Living organization persists while its material components are replaced.
+Enzymes are degraded and resynthesized, nucleosomes are diluted at every
+replication fork, and cells in a tissue turn over while the tissue continues to
+perform its role. Some consequences of past interactions persist through this
+turnover in carriers of unrelated chemistry. At the yeast \textit{INO1}
+promoter a histone mark associated with prior activation can persist through
+several divisions
+\citep{LightEtAl2010INO1,SumpEtAl2022INO1Memory}. A prion conformation is
+copied onto newly made protein \citep{SerioEtAl2000Nucleated,
+ShorterLindquist2005Prions}. A CRISPR spacer copied from a phage genome
+protects the descendants of the cell that acquired it
+\citep{BarrangouEtAl2007CRISPR}. Some epigenetic states cross organismal
+generations, although how far this extends in mammals remains contested
+\citep{JablonkaRaz2009Transgenerational,HeardMartienssen2014Transgenerational}.
+All these examples have a physical basis.
+
+Consider a cell that responds to a second challenge later than it once did,
+yet earlier than a cell encountering the challenge for the first time.
+Its past is still detectable. Has its original function persisted? A
+\emph{record} is the physical state left by an interaction. A \emph{role}
+is its causal contribution to a declared family of future responses.
+Detecting the record, detecting a history effect and establishing preservation
+of the role require three different comparisons.
+
+Existing frameworks each answer part of this question. Embodied-information
+accounts treat patterns as constraints on physical processes
+\citep{Farnsworth2022Information}. Constraint closure explains how constraints
+persist through the turnover of the structures that realize them
+\citep{MontevilMossio2015Closure}, but it does not test whether a particular
+successor carries the role. Computational mechanics identifies the minimal
+predictive classes of pasts \citep{ShaliziCrutchfield2001ComputationalMechanics},
+but such a class need not be localized in, or manipulable through, any
+physical carrier. Semantic information measures the correlations whose
+scrambling lowers future viability \citep{KolchinskyWolpert2018Semantic}, but
+it fixes the target to viability. Models of the adjacent possible describe how
+organization opens previously inaccessible futures
+\citep{Kauffman2000Investigations,TriaEtAl2014Novelties}, with the opening
+step postulated in the basic triggering urn. Can we specify one test of
+role succession across these different physical descriptions?
+
+\begin{quote}
+\textbf{Information-Constraint Principle (ICP).} An interaction can leave a
+physical constraint on future responses. If a history-specific role persists
+across replacement, a successor state must carry the distinction on which
+that role depends.
+\end{quote}
+We retain the name for the hypothesis under test. A testable application
+must identify the candidate states and the consequences of disrupting them
+in advance. The claim that some physical realization exists is too weak
+to decide between mechanisms. ICP arose in the IOTA modelling program
+\citep{Clark2026IotaConstraint}. Its proposed biological test is independent
+of that program's assumptions about fundamental physics.
+
+We define the test (Section~\ref{sec:formalism}, Fig.~\ref{fig:recordrole}),
+compare its scope with existing approaches (Table~\ref{tab:frameworks}),
+and ask when a physical intervention can close a newly accessible
+possibility (Section~\ref{sec:ap}, Fig.~\ref{fig:ledger}).
+For \textit{INO1} we specify a prospective experiment and a conditional
+quantitative forecast (Sections~\ref{sec:biology}--\ref{sec:ino1},
+Fig.~\ref{fig:ino1design}). Sections~\ref{sec:testbed}--\ref{sec:path}
+examine what the criterion can establish and how to test its added value.
+
+\section{Formalism}
+\label{sec:formalism}
+
+This critical synthesis draws on a project registry of primary sources,
+competing explanations and falsification criteria. We use \status{[E]} for
+established findings in independent literature, \status{[I]} for our
+interpretations and \status{[P]} for untested predictions. Results from
+companion projects are identified separately.
+\subsection{Indexed future-law families}
+
+For a candidate retained state or record $m$, intervention family $\Pi$,
+observable algebra $\mathcal A$, boundary and resolution declaration $B$,
+resource declaration $C$, and horizon $\tau$, define
+\begin{equation}
+ \Efamily(m;\Pi,\mathcal A,B,C)
+ =\left\{P^{\pi}_{\mathcal A}
+   \bigl(F_{t:t+\tau}\mid m,B,C\bigr):\pi\in\Pi\right\}.
+ \label{eq:future-family}
+\end{equation}
+\emph{Biological reading.} For \textit{INO1}, each member of $\Efamily$ is the
+distribution of re-induction times under one challenge $\pi$,
+given chromatin state $m$.
+The corresponding reachable support for policy $\pi$ is
+\begin{equation}
+ \Rset^{\pi}_{\tau}(m)=
+ \operatorname{supp}P^{\pi}_{\mathcal A}
+ \bigl(F_{t:t+\tau}\mid m,B,C\bigr),
+ \label{eq:reachable-support}
+\end{equation}
+with topology and tolerance specified for continuous spaces.
+\emph{Biological reading.} The outcomes that can occur at all, such as which
+phages a bacterial lineage survives within $\tau$.
+
+Equation~\eqref{eq:future-family} provides a common language for comparisons. A \emph{constraint} requires a matched contrast between
+families, for example a history-formed carrier $m$ and a reference $m_0$
+prepared with the same declared ordinary state variables and resources.
+\begin{itemize}
+  \item A \textbf{hard constraint} changes reachable support on a common path
+  or outcome space.
+  \item A \textbf{soft constraint} changes weights while support may remain
+  fixed.
+  \item An \textbf{operational constraint} changes a reachability or
+  convertibility preorder under the same allowed operations.
+\end{itemize}
+
+\subsection{A relative-entropy constraint diagnostic}
+
+For a declared comparison $m$ versus $m_0$ at $x$, one distribution-sensitive
+member of the future-family comparison is
+\begin{equation}
+ \mathfrak C_{x,\tau}^{\pi}
+ (m\Vert m_0;\mathcal A,B,C)
+ :=D_{\mathrm{KL}}\!\left(
+ P^{\pi}_{\mathcal A}(F_{t:t+\tau}\mid m,B,C)
+ \middle\Vert
+ P^{\pi}_{\mathcal A}(F_{t:t+\tau}\mid m_0,B,C)
+ \right),
+ \label{eq:icp-constraint-divergence}
+\end{equation}
+provided both laws use the same outcome space, intervention, horizon, measure,
+and coarse-graining, with the first law absolutely continuous with respect to
+the second \citep{KullbackLeibler1951Information}.
+\emph{Biological reading.} How far the re-induction-time distributions of
+previously starved and never-starved \textit{INO1} cells differ under one
+protocol. The full family retains information about outcome identity and
+interventions that a single scalar discards. If the post-intervention
+law is uniform on $\Rset_x^{\mathrm{post}}\subseteq\Rset_x^{\mathrm{prior}}$
+and the reference law is uniform on $\Rset_x^{\mathrm{prior}}$, then
+\begin{equation}
+ D_{\mathrm{KL}}(U_x^{\mathrm{post}}\Vert U_x^{\mathrm{prior}})
+ =\log\frac{|\Rset_x^{\mathrm{prior}}|}{|\Rset_x^{\mathrm{post}}|}.
+ \label{eq:iota-kl-identity}
+\end{equation}
+The reversed divergence is infinite under strict
+support pruning. \emph{Biological reading.} The idealized size of a hard
+constraint, as when a CRISPR spacer removes one phage's lysis from equally
+weighted outcomes.
+
+\subsection{The adjacent frontier and signed possibility-space flux}
+
+The adjacent possible becomes operational only after its outcome types and
+notion of ``one step'' are declared. Let $r_\ell:\Omega\rightarrow\mathcal
+K_\ell$ be a frozen scale-$\ell$ map from micro-outcomes to registered types or
+roles, and let $\mathcal V_t^\ell$ be the types actualized by time $t$. Define
+\begin{equation}
+ \mathcal J_{t,\tau}^{\pi,\ell}(m_t)
+ :=r_\ell\!\left(\Rset_\tau^\pi(m_t)\right)\setminus\mathcal V_t^\ell .
+ \label{eq:adjacent-frontier}
+\end{equation}
+When $\tau$ is one registered transition, this is the novelty-bearing sector of
+Kauffman's adjacent possible, comprising types still unrealized but reachable in one step
+from the actual \citep[p.~142]{Kauffman2000Investigations}. It depends on
+$r_\ell,\pi,\tau,B,$ and $C$. Changing a classifier, resource budget, or policy
+can change the set.
+\emph{Biological reading.} The receptor specificities absent from a lineage
+but one declared mutation away.
+
+For matched pre/post supports $R_0$ and $R_1$, retain the identity of the
+change through three sets,
+\begin{equation}
+ K=R_0\cap R_1,\qquad E=R_1\setminus R_0,\qquad L=R_0\setminus R_1,
+ \label{eq:possibility-flux-ledger}
+\end{equation}
+the retained, enabled, and lost possibilities. \emph{Biological reading.} For
+a permissive substitution, the specificities it opens ($E$), closes ($L$) and
+leaves unchanged ($K$).
+
+For counting measure $\mu$, the signed log-volume change is $\chi(R_1:R_0):=\log[\mu(R_0)/\mu(R_1)]$.
+Equation~\eqref{eq:signed-kl-duality} is a lemma of stated scope, not a general
+result. It holds only for nonempty finite supports, one containing the other,
+carrying uniform laws. There it gives the exact dual pair
+\begin{equation}
+ \chi(R_1:R_0)=
+ \begin{cases}
+ D_{\mathrm{KL}}(U_{R_1}\Vert U_{R_0}),&R_1\subseteq R_0
+ \quad\text{(pruning)},\\[3pt]
+ -D_{\mathrm{KL}}(U_{R_0}\Vert U_{R_1}),&R_0\subseteq R_1
+ \quad\text{(enabling)}.
+ \end{cases}
+ \label{eq:signed-kl-duality}
+\end{equation}
+Thus $\chi>0$ denotes net contraction and $\chi<0$ net expansion.
+\emph{Biological reading.} Positive when a record narrows the reachable
+responses (silencing), negative when it widens them (a permissive
+substitution).
+
+For non-uniform laws use Eq.~\eqref{eq:icp-constraint-divergence} where defined
+or the finite-bin distance of Box~1. For
+non-nested supports, where possibilities are gained and lost together, $\chi$ is
+only a net-volume contrast and vanishes under equal-volume identity turnover
+(Fig.~\ref{fig:ledger}A). The
+ledger of Eq.~\eqref{eq:possibility-flux-ledger} is then the object of record
+and $\chi$ only a summary beside it. With $K$ nonempty and uniform laws the
+summary splits through the retained set, $\chi(R_1:R_0)=D_{\mathrm{KL}}(U_K\Vert
+U_{R_0})-D_{\mathrm{KL}}(U_K\Vert U_{R_1})$, separating pruning from
+enabling.
+
+This duality makes one biologically familiar pattern precise. A retained
+carrier may restrict immediate microstate options while enabling more
+long-horizon role types,
+\begin{equation}
+ \chi_{\mathrm{micro},1}>0,\qquad
+ \chi_{\mathrm{role},h}<0\quad(h\ge h_\star),
+ \label{eq:constraint-enablement-crossover}
+\end{equation}
+under the same randomized carrier intervention. Enabling-constraint and
+scaffolding accounts already anticipate this qualitative pattern
+\citep{Kauffman2014Prolegomenon,Griesemer2024Scaffolded}. It becomes an ICP
+result only if $h_\star$ is predicted from independently measured carrier
+lifetimes and confirmed on held-out systems \status{[P]}.
+\emph{Biological reading.} A fate commitment that closes cell states at the
+next division but opens lineage-level roles after $h_\star$ divisions.
+
+\subsection{The persistent-carrier criterion}
+\label{sec:criterion}
+
+Four requirements govern attribution to a carrier. Controlled histories must
+form the distinction. Its state must predict the declared responses within a
+specified error budget given the common context. Manipulating it must change a
+registered response beyond matched shams. These results must survive plausible
+additional state variables and changes of representation, or be restricted to
+the conditions in which they hold. Succession also requires evidence of
+replacement and a comparison to the original function
+(Fig.~\ref{fig:recordrole}).
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\textbf{Box 1. Functional similarity to a fixed reference.}
+For each condition $\pi$ in a prespecified panel $\Pi^\star$, fix the
+outcome bins, horizon, observation method, resources and margin
+$\varepsilon_\pi$. Let $R^\pi$ be the original response law, $S_k^\pi$
+the response at stage $k$ and $N_k^\pi$ the corresponding
+control without the inducing history. On these bins use total variation
+$\TV(P,Q)=\tfrac12\sum_j |P_j-Q_j|$. Report
+\[
+ M_k^\pi=\TV(S_k^\pi,N_k^\pi),\qquad
+ D_k^\pi=\TV(S_k^\pi,R^\pi).
+\]
+$M$ measures residual history dependence and $D$ measures functional drift.
+The response is sufficiently similar at $k$ if $D_k^\pi\leq\varepsilon_\pi$
+for every $\pi$. A single violation fails this requirement. Use the same
+$R^\pi$ at every $k$. Report the uncertainty rule alongside the margin
+(Section~\ref{sec:ino1}).
+\end{minipage}}
+\end{center}
+
+TV bounds the change in probability of every event defined by the bins.
+A threshold on it need not be transitive, even though TV itself is symmetric. For example, successive
+early-response probabilities of $0.8,0.7,0.6$ change by $0.1$ per step
+but by $0.2$ overall. Equation~\eqref{eq:icp-constraint-divergence}
+remains a directional diagnostic where defined. A response can resemble
+$R^\pi$ even if the control also moves towards it. Evidence of an original
+history effect, its continued detectability and causal attribution are
+separate requirements for a claim of role succession.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_record_role.pdf}
+\caption{A physical record, a detectable history and a preserved response
+are distinct observations. The two comparisons share the same successor.
+A fixed reference exposes cumulative drift that can pass a sequence of local
+checks. The examples use hypothetical population probabilities without sampling error. Explanatory schematic drawn in \texttt{TikZ} using code prepared with
+OpenAI Codex (GPT-6).}
+\label{fig:recordrole}
+\end{figure}
+
+\FloatBarrier
+\subsection{Novelty and failure tests}
+
+A test of a named carrier can fail even if some other state carries the
+history. The framework earns predictive value if its carrier description
+improves forecasts on withheld interventions, transfers between systems or
+uses fewer measurements for a specified accuracy against a feasible rival.
+An ideal complete physical description sets a logical limit
+(Sections~\ref{sec:audit}--\ref{sec:path}).
+\subsection{Status of the equations}
+\label{sec:equation-status}
+
+The numbered equations have three uses.
+% Keep the equation inventory synchronized with the numbered displays.
+\begin{description}
+  \item[Identities and definitions] Eqs.~\eqref{eq:future-family},
+  \eqref{eq:reachable-support}, \eqref{eq:iota-kl-identity},
+  \eqref{eq:possibility-flux-ledger}, \eqref{eq:signed-kl-duality} within its
+  stated scope, \eqref{eq:carrier-triggering}, and
+  \eqref{eq:complete-state-null}, conditional on completeness.
+  \item[Interpretations] Eq.~\eqref{eq:icp-constraint-divergence} as soft constraint,
+  Eq.~\eqref{eq:adjacent-frontier} as the adjacent possible, and
+  Eq.~\eqref{eq:bio-architecture} as the architecture of biological records.
+  \item[Predictions]
+  Eq.~\eqref{eq:constraint-enablement-crossover}, with $h_\star$ forecast from
+  measured carrier lifetimes, and the conditional mixture forecast in
+  Eq.~\eqref{eq:mixture}. Its distance identities follow algebraically.
+\end{description}
+
+\section{Closest native formalisms and the redundancy test}
+\label{sec:redundancy}
+
+The literature that matters most for ICP is the literature capable of making
+it redundant.
+
+\subsection{Reachability and viability}
+
+Hamilton--Jacobi reachability characterizes finite-horizon backward-reachable
+sets of nonlinear differential games as sublevel sets of viscosity solutions
+\citep{MitchellEtAl2005Reachable}, and viability theory identifies states from
+which some admissible evolution remains inside a declared constraint set
+\citep{SaintPierre1994Viability}. These are mature theories of accessible and
+survivable futures. A reachability calculation is, however, given the state,
+law, controls and horizon. It need not ask how a constraint role was formed,
+where it is physically realized, or whether it survives replacement of its
+first carrier. That upstream question is the only place ICP can add content.
+
+\subsection{The adjacent possible}
+
+The adjacent possible is the closest native formalism and is treated
+separately in Section~\ref{sec:ap}.
+
+\subsection{Empowerment and semantic information}
+
+Empowerment is the channel capacity from action sequences to later sensed
+states \citep{KlyubinEtAl2005Empowerment}, and causal entropic forcing builds a
+path-entropy objective into an effective force
+\citep{WissnerGrossFreer2013CausalEntropy}. These defeat any claim that ICP
+discovered the valuing of future options. ICP does not assert that systems
+maximize optionality. A constraint may reduce, redirect, or reorganize
+futures, and scalar option values collapse outcome identity.
+
+Kolchinsky and Wolpert provide the closest formal rival. They define semantic
+information as system--environment correlation whose controlled scrambling
+lowers a declared future viability \citep{KolchinskyWolpert2018Semantic}. The
+intervention, boundary, horizon, and viability function are constitutive.
+Causal-information measures likewise require post-intervention distributions
+\citep{AyPolani2008InformationFlows}, and predictive association alone is not a
+carrier test \citep{JamesEtAl2016InformationFlows}. ICP is broader only in that
+its target may be any registered future-response role rather than viability,
+and in its emphasis on formation and succession. On a self-maintenance task an
+ICP analysis should specialize to semantic information, not rename it.
+
+\subsection{Computational mechanics and constructor theory}
+
+Causal states are equivalence classes of pasts with the same conditional
+distribution over futures and give a minimal optimal predictive representation
+\citep{ShaliziCrutchfield2001ComputationalMechanics}. Epsilon-transducers extend
+this to input-dependent futures \citep{BarnettCrutchfield2015Transducer}. This
+is almost exactly the $H\rightarrow M\rightarrow P(F\mid M)$ part of ICP. The
+difference concerns physical realization. An inferred causal state need not be localized,
+manipulable, or interventionally defined, whereas the carrier criterion asks
+whether an embodied realization is necessary and sufficient and whether its
+replacement preserves the role.
+
+Constructor theory comes closest to the position taken here at the level of
+physical law. It expresses information solely in terms of which
+transformations of physical systems are possible and which are impossible, so
+that its laws concern information independently of any particular
+instantiation while the nature of information is fixed by physics alone
+\citep{Deutsch2013Constructor,DeutschMarletto2015Information}. Applied to
+biology, it shows that replication and natural selection are possible under
+laws that do not encode design, provided those laws allow digital information
+to be physically instantiated, and that an accurate replicator requires a
+vehicle with which it forms a self-reproducer \citep{Marletto2015Life}. ICP
+also requires physical records. The maintenance
+machinery that re-incorporates the \textit{INO1} mark plays the part of a
+vehicle \status{[I]}. It departs in three places. First, constructor theory
+classifies tasks as possible or impossible, a task being possible when the
+laws set no limit, short of perfection, on how accurately it can be performed
+\citep{Marletto2015Life}. ICP concerns the finite fidelity of actual carriers
+and how long a role survives it. Second, constructor-theoretic information is
+a property of copyable, distinguishable attributes irrespective of what they
+do. ICP's target is a registered response role, assayed by intervention
+against a matched reference history. Third, constructor theory states which
+successions are possible, not whether a given successor still performs its
+predecessor's role. Whether a finite-fidelity forecast transfers between
+systems is an empirical question (Section~\ref{sec:path}).
+\subsection{Feedback thermodynamics}
+
+Feedback thermodynamics shows that a retained measurement changes later work
+bounds \citep{SagawaUeda2010Feedback}, demonstrated experimentally with a
+Brownian particle \citep{ToyabeEtAl2010InformationEnergy} and made fully
+autonomous in a bit-tape demon \citep{MandalJarzynski2012Demon}. It supports
+causal utility and closed accounting of memory, but energy, baths, and
+protocols enter as supplied structure.
+
+\subsection{Result of the audit}
+
+A shared prediction is evidence of overlap. Where a framework leaves an
+intervention unspecified it makes no contrary prediction. For example, an
+input-dependent causal state can predict different outputs under different
+inputs. Ablating a carrier changes the input. Table~\ref{tab:frameworks}
+distinguishes the questions a comparison can answer.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparison with four approaches. The second column summarizes
+existing work \status{[E]}. The last two identify proposed extensions and
+tests \status{[I]}. Only a model that commits to an outcome can be
+contradicted by an observation.}
+\label{tab:frameworks}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.15\linewidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X}
+\toprule
+Framework & Assumes and explains & Further question &
+Informative comparison \\
+\midrule
+Constraint closure \citep{MontevilMossio2015Closure} & Constraints that
+maintain one another through turnover of their realizers & Whether
+a particular successor carries the original role & Role
+lost after carrier replacement while the mapped closure stays intact \\
+\addlinespace
+Computational mechanics
+\citep{ShaliziCrutchfield2001ComputationalMechanics,BarnettCrutchfield2015Transducer}
+& Predictive classes of pasts, conditional on inputs where specified &
+Which physical realization mediates the prediction? & Test a fixed predictor on held-out carrier interventions with the inputs declared \\
+\addlinespace
+Semantic information \citep{KolchinskyWolpert2018Semantic} & A declared
+boundary and a viability function sensitive to scrambling & Does a response persist even when viability is insensitive? & Scrambling a record leaves viability unchanged but shifts a
+registered response \\
+\addlinespace
+Adjacent-possible urns \citep{TriaEtAl2014Novelties,MonechiEtAl2017Waves} &
+A first draw adds colours and generates correlated novelty & Which structure enables a new type (Section~\ref{sec:ap})? & Frontier contracts on carrier removal and
+returns on restoration \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The question for a successor is whether the measured intervention effect
+can be attributed to the new realization after the original one has ceased
+to carry it. The same inference problem arises when an interaction creates
+a new opportunity.
+
+\section{The adjacent possible and its carriers}
+\label{sec:ap}
+
+A novelty can open a previously inaccessible response. Does that response
+remain accessible after the structure that enabled it disappears?
+\subsection{What is formalized}
+
+Kauffman defined the chemical adjacent possible as the molecular species absent
+from the actual but synthesizable from it in one reaction step
+\citep[p.~142]{Kauffman2000Investigations}, and later argued in this journal
+that enabling constraints open unprestatable possibilities in biological
+evolution \citep{Kauffman2014Prolegomenon,PatraKauffman2025NoLaw}. Tria,
+Loreto, Servedio, and Strogatz gave the idea its first minimal mathematical
+form \citep{TriaEtAl2014Novelties}. In their urn model with triggering, an
+element drawn from an urn is returned together with $\rho$ copies
+(reinforcement). If and only if the element is new, $\nu+1$ brand-new elements
+are also added, so that $\nu+1$ is the size of the adjacent possible opened by
+that novelty. The balance of the two processes fixes the statistics. The number
+of distinct elements grows as $D(N)\sim N^{\nu/\rho}$ for $\nu<\rho$, as $N\log
+N$ for $\nu=\rho$, and linearly for $\nu>\rho$, with Zipf's law $f(R)\sim
+R^{-\rho/\nu}$. A semantic-triggering variant reproduces the clustering of
+related novelties observed in Wikipedia edits, music listening, annotation tags,
+and texts \citep{TriaEtAl2014Novelties}.
+
+The framework has since been extended in several directions. Explorations of
+the adjacent possible in social contact space reproduce the rate at which
+individuals acquire new acquaintances and the degree, clustering, and community
+structure of real networks \citep{UbaldiEtAl2021SocialNetworks}. Waves of
+novelties in which newcomers are not suppressed by established elements have
+been quantified across several systems \citep{MonechiEtAl2017Waves}. A
+time-dependent urn with triggering, with reinforcement and triggering
+parameters that vary in time, reproduces the logarithmic novelty growth
+observed in gene mutations and patent codes and has a critical region in which
+Heaps' and Zipf's laws coexist \citep{BellinaEtAl2025TimeDependentUrn}.
+Edge-reinforced walks place discovery on an explicit concept network
+\citep{IacopiniEtAl2018Innovation}, and higher-order novelty counts first
+occurrences of combinations, distinguishing sequences with similar first-order
+discovery rates \citep{DiBonaEtAl2025HigherOrder}. Combinatorial TAP models
+generate long plateaus followed by explosive growth
+\citep{SteelEtAl2020Combinatorial}, while long-run product data show
+resource-constrained rather than unrestricted combinatorial discovery
+\citep{Taalbi2026AdjacentPossible}. Fari\~na and Vallejo give a geometric
+formulation, a biological cosmological constant proportional to the squared
+fractional expansion rate of Fisher-information volume
+\citep{FarinaVallejo2026LambdaB}.
+
+ICP therefore cannot claim history-dependent accessibility, triggered support
+growth, correlated novelty, a plateau-to-explosion transition, the Heaps and
+Zipf regularities, or a geometric measure of expansion. All of these are prior
+art \status{[E]}.
+
+\subsection{What is left unspecified}
+
+In the basic triggering urn a draw adds colours according to the rule.
+Once added, they stay in the urn. Some leave the novelty frontier by
+being drawn. To isolate loss of accessibility, hold the repertoire of
+already realized types fixed across comparisons. What determines whether
+a particular undrawn type is still available?
+
+Compare a proposed enabling carrier $m$ with a matched reference $m_0$,
+holding history up to the intervention, resources and the type map fixed.
+The difference in frontier sizes is
+\begin{equation}
+ \nu_{\mathrm{C}}(m)
+ :=\bigl|\mathcal J^{\pi,\ell}_{t,\tau}(m)\bigr|
+  -\bigl|\mathcal J^{\pi,\ell}_{t,\tau}(m_0)\bigr|,
+ \label{eq:carrier-triggering}
+\end{equation}
+a scalar. Report the retained, enabled and lost identities alongside it.
+Exchanging one type for another leaves $\nu_{\mathrm C}=0$.
+\emph{Biological reading.} The net change in reachable receptor specificities
+when a permissive substitution is present.
+
+\subsection{A conditional intervention contrast}
+
+Name an undrawn type, its proposed sole enabling structure and the conditions
+under which restoration should suffice. A history-only rule that ignores
+the intervention leaves the type accessible at fixed draw history.
+The sole-carrier account predicts loss on removal and recovery on restoration
+with the rest of the system held fixed \status{[P]}. Continued accessibility
+after verified removal rejects the stipulated necessity. Failure to recover
+challenges the sufficiency of restoration. A redundant route can preserve the
+type, and a mechanistic model can predict either result. This comparison
+does not separate ICP from all triggering models.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig2_ledger_carrier.pdf}
+\caption{Panel A shows a turnover that cancels in a count. Filled squares
+identify accessible types. Panel B holds the already realized repertoire
+fixed across interventions on a single candidate structure. Both predictions
+are conditional on the stated model. Explanatory schematic drawn in
+\texttt{TikZ} using code prepared with OpenAI Codex (GPT-6).}
+\label{fig:ledger}
+\end{figure}
+
+Permissive substitutions in the ancestral glucocorticoid receptor
+allowed later function-switching mutations that otherwise were poorly
+tolerated \citep{HarmsThornton2014Contingency} \status{[E]}. Their
+relevance is that a candidate enabling structure can be named before
+a comparison \status{[I]}. The example alone establishes neither the
+absence of alternative routes nor a general rule of restoration.
+\subsection{From statistics to carriers}
+
+A stronger test would use independent measurements of the frequency of
+carrier formation, the number of accessible types per carrier and the
+duration of access to predict the time-dependent triggering rate
+\citep{BellinaEtAl2025TimeDependentUrn} before fitting a discovery
+sequence \status{[P]}. No such forecast follows from counting types alone.
+
+\section{Biological records and their ordinary rivals}
+\label{sec:biology}
+
+Biology already supplies the architecture
+\begin{equation}
+ \text{history}\rightarrow\text{embodied record}
+ \rightarrow\text{changed later response},
+ \label{eq:bio-architecture}
+\end{equation}
+including cases in which the initiating event or molecule is gone. In bacterial
+acquired immunity, phage exposure installs a sequence record in a CRISPR locus,
+and adding or deleting matching spacers changes later resistance
+\citep{BarrangouEtAl2007CRISPR}. Exhaustive construction of all 32
+combinations of five TEM $\beta$-lactamase substitutions found only 18 of 120
+direct mutational paths accessible under the measured landscape
+\citep{WeinreichEtAl2006MutationalPaths}, and ancestral reconstruction of the
+glucocorticoid receptor showed that rare permissive substitutions made later
+functional changes tolerable \citep{HarmsThornton2014Contingency}. Constructive
+origin-of-life work supplies controls in both directions. Cooperative RNA
+networks can outgrow selfish cycles \citep{VaidyaEtAl2012CooperativeRNA}, while
+compositional autocatalytic networks show that self-maintenance need not yield
+selected heredity \citep{VasasEtAl2010Evolvability} \status{[E]}.
+
+Constraint-closure theory gives these cases a common organizational reading. An enzyme may constrain one reaction while being produced and degraded on
+another timescale, so constraints persist through the turnover of their
+realizers \citep{MontevilMossio2015Closure}. Whether closure grounds function or
+normativity remains contested \citep{Garson2017AgainstOrganizational,
+Corti2023OrganizationalNormativity} \status{[I]}.
+
+A second yeast memory illustrates the importance of an alternative carrier. Faster re-induction of the \textit{GAL} genes was
+first attributed to SWI/SNF-dependent chromatin \citep{KunduEtAl2007SWISNF}.
+A heterokaryon assay then placed long-term memory in cytoplasmic factors made
+during the earlier induction \citep{ZacharioudakisEtAl2007GALMemory}, and Kundu
+and Peterson showed that it requires the signal transducer Gal1, survives loss
+of SWI/SNF or of the nuclear-pore protein Nup2, and disappears when Gal3 is
+overexpressed, while promoter nucleosome positions do not carry it
+\citep{KunduPeterson2010GALMemory} \status{[E]}. For this form of long-term memory, if the active protein pool is only
+diluted at division, \textit{GAL} memory has no
+successor carrier and its lifetime of four to six divisions would track the original pool \status{[I]}. \textit{INO1} is the contrasting case (Section~\ref{sec:ino1}).
+Every application needs a manipulable carrier, evidence of replacement,
+an assayable role, a matched history control and a fixed functional
+reference with prespecified margins. The \textit{INO1} case additionally
+involves chromatin chemistry, replication, writer--reader coupling and
+a transcription-factor-dependent readout \status{[I]}.
+Table~\ref{tab:systems} compares the scope of the test.
+\begin{table}[ht]
+\centering
+\small
+\caption{Four records with carriers of unrelated chemistry, and the cases in
+which ICP does not apply. In the four system rows, entries in the first four columns are
+literature-based, with proposed interpretations in the text. The last column states whether the succession test of
+Section~\ref{sec:criterion} can be run.}
+\label{tab:systems}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.15\linewidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X}
+\toprule
+System & Carrier & How the carrier is replaced & Record versus role &
+Succession test \\
+\midrule
+\textit{INO1} memory \citep{LightEtAl2010INO1,SumpEtAl2022INO1Memory} &
+Promoter H3K4me2 & Evidence of active mark renewal across replication &
+Mark observed for 3--4 generations. Role untested & Proposed here
+(Section~\ref{sec:ino1}) \\
+\addlinespace
+\textit{GAL} memory
+\citep{ZacharioudakisEtAl2007GALMemory,KunduPeterson2010GALMemory} &
+Cytoplasmic Gal1 and Gal3 in this account & Diluted at division &
+Chromatin features examined do not carry long-term memory & No succession if dilution alone \\
+\addlinespace
+{[}PSI$^{+}${]} prion
+\citep{SerioEtAl2000Nucleated,ShorterLindquist2005Prions,HalfmannLindquist2010Extreme}
+& Sup35 amyloid conformation & Newly made Sup35 converted by templating &
+Aggregate and stop-codon read-through assayed separately & Candidate comparison \\
+\addlinespace
+CRISPR immunity \citep{BarrangouEtAl2007CRISPR} & Spacer sequence in the
+CRISPR array & DNA replication & Role also needs the \textit{cas} genes & Can be
+run, limited contrast under accurate copying \\
+\addlinespace
+Where ICP does not apply & No identifiable carrier & No replacement & No response can be specified in advance & Each condition prevents a full test \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Accounting for sequence, chromatin or protein state can remove apparent
+dependence on history. A useful test must therefore put the proposed
+carrier at risk while allowing known mechanisms to explain the outcome.
+
+\FloatBarrier
+\section{Transcriptional memory at the yeast \textit{INO1} locus}
+\label{sec:ino1}
+
+\subsection{What was measured}
+
+In budding yeast, prior inositol starvation can prime \textit{INO1}
+for reactivation. Establishment involves a memory recruitment sequence,
+the transcription factor Sfl1, a nuclear pore interaction, H2A.Z and
+dimethylation of histone H3 lysine 4 (H3K4me2). A form of COMPASS lacking
+Spp1 writes the mark. SET3C recognizes it and interacts with the writer
+\citep{LightEtAl2010INO1,DUrsoEtAl2016Memory,SumpEtAl2022INO1Memory}
+\status{[E]}.
+
+After memory formation, loss of Sfl1 disrupted promoter association with
+poised RNA polymerase II and H2A.Z, yet H3K4me2 persisted for roughly
+three to four divisions. Combined loss of Sfl1 and Set3 rapidly depleted
+the mark. Comparison with passive dilution supports active renewal.
+At a second locus, \textit{URA3}, the transferred recruitment sequence
+also supported mark inheritance \citep[Fig.~6]{SumpEtAl2022INO1Memory}
+\status{[E]}. These observations separate retention of a molecular
+feature from retention of the full poised state \status{[I]}.
+
+The response assay matters. In ordinary re-starvation the speed advantage
+was difficult to see, possibly because prior expression delays sensing of
+inositol depletion. Bypassing that step through nuclear removal of the
+repressor Opi1 revealed faster reactivation in population RNA measurements
+\citep[Fig.~1B--D]{SumpEtAl2022INO1Memory} \status{[E]}. These measurements
+do not supply the distributions of individual re-induction times proposed
+below.
+
+\subsection{Mapping onto the criterion}
+
+At replication, old and new nucleosomes can coexist. A population chromatin
+immunoprecipitation (ChIP) signal neither identifies individual inherited
+molecules nor estimates the fraction of cells that retain a functional
+state without calibration. We therefore distinguish evidence of renewal
+from evidence of complete replacement (Table~\ref{tab:ino1}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Evidence at \textit{INO1} and its limits
+\citep{DUrsoEtAl2016Memory,SumpEtAl2022INO1Memory}. An unmeasured response
+cannot be classified from a missing mark.}
+\label{tab:ino1}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.19\linewidth}
+ >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Question & Observed \status{[E]} & Inference or open question \status{[I]}\\
+\midrule
+Formation & Prior starvation establishes a distinct promoter state. &
+The proposed carrier is promoter H3K4me2 with its maintenance system.\\
+\addlinespace
+Intervention & Sfl1 loss after establishment and combined Sfl1 and Set3 loss
+differ in mark retention. & Set3 can affect more than one process.
+Selective necessity of the mark remains open.\\
+\addlinespace
+Replacement & The ChIP signal exceeds a passive dilution projection. &
+Renewal is supported. Complete displacement of the original material
+requires separate evidence.\\
+\addlinespace
+Memory & Reactivation can be faster under a common activating input. &
+How much history remains readable after the latent interval?\\
+\addlinespace
+Function & Neither study reports the Box~1 panel after Sfl1 restoration. &
+Functional drift, sufficiency of the proposed carrier and time of role
+loss remain unresolved.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Prospective test of role succession}
+\label{sec:prospective}
+
+\paragraph{References and readout.}
+Use independent cultures with established memory before the latent
+interval as the fixed reference $R^\pi$ (a). In (b), after establishment,
+Sfl1 is absent for $k=0,\ldots,5$ divisions and returns before readout.
+At zero the cycle is completed before any division.
+Measure $S_k^\pi$ after return. Never-starved cultures follow the same
+cycle and elapsed time to supply $N_k^\pi$ (e). Compare (b) at $k=0$ with
+(a). A confirmed failure at zero indicates an immediate procedural
+change and precludes attributing the initial loss to succession.
+Keep (a) as the reference throughout. Include time-matched uncycled
+cultures to assess ordinary ageing and naive counterparts for each
+additional treatment (Fig.~\ref{fig:ino1design}).
+Arm (c) repeats the Sfl1 cycle of (b) with Set3 also absent during the
+interval. Comparing these arms tests the additional requirement for
+Set3 during maintenance.
+
+\paragraph{Register the panel before testing.}
+Use a common activation input that bypasses starvation sensing as the
+primary readout, following the rationale of the Opi1 comparison. Include re-starvation at two fixed delays after return
+as physiological challenges. Use the corresponding reference time in (a).
+Include one pore-tethering and one COMPASS challenge at a common delay
+to assess the response to perturbation. Acquire $R^\pi$ and a matched
+naive law under each condition. A challenge that abolishes the original
+contrast can test dependence but cannot certify memory preservation.
+Classify these controls in independent calibration, lock the informative
+panel and report every exclusion before measuring successors. If the
+primary contrast is absent, the test is uninformative.
+
+Freeze the response threshold, delay values, bins and horizon $\tau$ in
+that calibration. The outcome is time to first crossing the expression
+threshold, with a separate category for no crossing by $\tau$. Record
+loss to observation separately. For every condition and $k$, report the
+bin probabilities, $M_k^\pi$ and $D_k^\pi$ of Box~1, and parallel promoter
+ChIP during the interval and at readout. Also report the signed difference in the probability of
+response by a prespecified early time. A reversed advantage can give a large $M$.
+
+\paragraph{Acceptable change.}
+We propose retaining at least 90\% of the initial separation from a stable
+naive control as a design target. Set $\varepsilon_\pi=0.10\,b_\pi$,
+where $b_\pi>0$ is a simultaneous 95\% lower confidence bound from independent
+calibration on $\TV(R^\pi,N_0^\pi)$. The triangle inequality gives
+\[
+ M_k^\pi \ge \TV(R^\pi,N_0^\pi)-D_k^\pi-\TV(N_k^\pi,N_0^\pi).
+\]
+Thus a passing drift preserves at least that fraction when the control
+is stable and the calibration bound holds. Control drift weakens the
+guarantee. Report it explicitly. The 10\% allowance is a proposed choice
+of stringency, not an established biological cutoff. A smaller allowance
+is needed if a smaller timing change is consequential. Justify and freeze
+that choice prospectively \citep{Lakens2017Equivalence}. Replicate
+variability determines precision and required sample size. The calibration
+bound and the subsequent test have separate uncertainty statements.
+
+\paragraph{Decision with uncertainty.}
+Weight independent cultures equally. Resample culture blocks, keeping
+cells, paired observations and common references together. Use the 95th
+percentile of the maximum absolute centred bootstrap error across all
+registered bin and early-response contrasts, conditions and generations to form simultaneous
+bands for the signed bin differences. Sum the smallest and largest
+absolute values allowed by each interval and halve those sums for
+conservative distance bounds. Check coverage and power under the planned
+replication and plausible heterogeneity before use.
+
+Pass similarity at $k$ when every upper drift bound is within its margin.
+The first confirmed failure is the earliest $k$ with any lower drift
+bound above its margin. Otherwise the decision at that generation is
+indeterminate. Report any gap between the last pass and first confirmed
+failure. Later recovery does not erase a failure. Passing throughout
+all five generations gives a right-censored first failure time. For role succession also
+require a residual history effect in the original direction on the primary
+readout, with a simultaneous interval excluding zero, and evidence of
+replacement and causal dependence. Readouts after return establish at most
+recoverability at the sampled intervals. They cannot demonstrate
+uninterrupted expression during Sfl1 absence.
+
+For example, let one condition have a margin of $0.06$. Suppose the
+simultaneous drift intervals at generations one, two and three are
+$[0.01,0.05]$, $[0.04,0.09]$ and $[0.08,0.14]$. If the immediate check
+and all other conditions pass, generation one passes, two is unresolved
+and three is the first confirmed failure. The first actual violation
+could have occurred at two. Even a clear advantage over naive cultures
+at three would leave that failure in place. These intervals are illustrative.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{fig3_ino1_design.pdf}
+\caption{Proposed \textit{INO1} comparisons. The interval in (b) is shared
+by (c), which additionally removes Set3. Arm (g) targets the mark during
+that interval and leaves the writer and reader available. The two distances
+refer to the same response under the same panel condition. Matched naive
+counterparts and calibration cultures are omitted for clarity.
+Explanatory schematic drawn in \texttt{TikZ} using code prepared with
+OpenAI Codex (GPT-6). No experimental data are plotted.}
+\label{fig:ino1design}
+\end{figure}
+
+\FloatBarrier
+\paragraph{What the controls discriminate.}
+Table~\ref{tab:arms} contrasts two restricted accounts. In the first,
+inherited H3K4me2 is required to recover the original history-specific
+response. In the second, another surviving cue allows the machinery to
+rebuild the state. Rewriting without any history-specific cue predicts
+the same law in identically treated memory and naive cultures. Neither
+a flat nor a declining $M_k^\pi$ identifies the mechanism by itself.
+Recruited-feedback models explain how marks may be restored after dilution
+\citep{DoddEtAl2007EpigeneticMemory}. Their application to \textit{INO1}
+requires an explicit response model. ICP alone assigns no distinct
+arm-by-arm kinetics.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Conditional expectations \status{[P]} and design checks.
+Both accounts permit feedback. They differ over the need for a surviving
+mark during the interval. All functional comparisons use Box~1.}
+\label{tab:arms}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.22\linewidth}
+ >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Arm & Inherited mark required & Another cue permits rebuilding\\
+\midrule
+(a) Memory, no cycle & Establish $R^\pi$ and the original advantage. &
+Same reference required.\\
+\addlinespace
+(b) Sfl1 cycle & Complete mark loss prevents recovery. Retention alone
+does not guarantee a pass. & Recovery can depend on the lifetime of
+the other cue and time since return.\\
+\addlinespace
+(c) Same cycle plus Set3 loss during interval & If the mark is erased,
+the primary advantage should be lost. & Recovery remains possible if
+the cue survives and maintenance resumes.\\
+\addlinespace
+(d) Matched sham & Should follow (b) within a prespecified handling margin. &
+Same check for unintended effects.\\
+\addlinespace
+(e) Naive cycle & Supplies $N_k^\pi$ at each time. & Detects any general
+effect of restoration unrelated to prior experience.\\
+\addlinespace
+(f) Division arrest during cycle & Reduced loss at equal time is expected
+if dilution dominates. & A division-sensitive alternative cue can
+give the same outcome.\\
+\addlinespace
+(g) Selective mark erasure during cycle & Verified erasure breaks the
+required chain even if the writer remains. &
+A surviving cue may restore both mark and response after return.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Arm (g) is a proposed selective intervention. The cited demethylase
+precedent is mammalian \citep{KearnsEtAl2015Demethylase}. Interpretation
+requires verified erasure, specificity and a check for rewriting before
+readout. Loss of mark and role is compatible with ordinary maintenance
+failure. Return of both after verified erasure challenges the requirement
+for uninterrupted inheritance of that mark. A retained role with the
+mark still absent also challenges its necessity at readout. A retained
+mark with excessive drift challenges sufficiency in the stated context.
+None of these outcomes alone tests all realizations of ICP.
+
+A bounded ICP hypothesis names all proposed routes by which the history
+can reach the reader. It predicts that resetting all of them to the
+matched naive state removes the history effect. A reproducible residual
+effect beyond the declared error under a verified reset rejects that
+application. Adding a hidden carrier afterwards requires a new test
+\status{[P]}.
+
+\subsection{A conditional prediction for functional decay}
+\label{sec:decay}
+
+Suppose each cell responds according to one of two stable laws,
+$R^\pi$ and $N^\pi$, with no intermediate responses or changes in how
+those states are read. Let $w_k$ be the independently estimated fraction
+in the memory state before challenge. If the same fraction applies across
+conditions, the forecast for every bin is
+\begin{equation}
+ S_k^\pi=w_k R^\pi+(1-w_k)N^\pi .
+ \label{eq:mixture}
+\end{equation}
+\emph{Biological reading.} A single mixture fraction must predict the
+whole response panel, including responses that never cross threshold
+\status{[P]}. ChIP abundance can supply $w_k$ only through an independently
+validated calibration. Fitting it to each response would remove the test.
+
+Writing $B_\pi=\TV(R^\pi,N^\pi)$, factoring out the scalar weights in the
+bin differences gives
+\[
+ M_k^\pi=w_k B_\pi,\qquad D_k^\pi=(1-w_k)B_\pi .
+\]
+For example, suppose the probabilities of an early response are $0.80$
+in memory and $0.20$ in naive cells. At $w_k=1/2$ the probability is
+$0.50$. Both distances are $0.30$. History remains detectable, yet drift
+exceeds $0.06$ for the idealized $b_\pi=0.60$ (Fig.~\ref{fig:recordrole}). With natural logs,
+the corresponding binary KL divergence from naive drops from $0.832$
+to $0.223$, retaining about $27\%$ of its initial value. Even if normalized
+mark abundance exactly tracked $w_k$, half the mark would remain when
+only about a quarter of the KL signal remained.
+
+With an initially intact population, constant memoryless loss, no regain
+and equal growth of the two subpopulations, a stronger forecast is $w_k=g^k$ for per-generation
+retention $g$. The predicted first failure is the first $k$ for which
+$(1-g^k)B_\pi>\varepsilon_\pi$ for any registered condition. The time
+to lose a fixed fraction of signal can differ from this crossing time.
+Feedback, heterogeneous survival or changes in the response laws can
+defeat the forecast. A systematic departure of held-out bins from
+Eq.~\eqref{eq:mixture} rejects the specified model even if its scalar
+decay curve fits.
+
+\section{What companion simulations taught us}
+\label{sec:testbed}
+
+These examples come from the author's own projects. They illustrate
+measurement problems and carry no weight as independent biological
+validation. They also distinguish three senses of persistence.
+
+\paragraph{Recovery after interruption.}
+In a stochastic lattice, twelve replayed cases had a bridge that carried
+a connectivity relation. In three cases across two seeds, a disjoint
+bridge restored that relation. Removing the new bridge
+broke the restored relation \citep[Finding 060]{Clark2026IotaConstraint}.
+The split interrupted connectivity. These cases therefore demonstrate
+recovery after interruption \status{[I]}.
+
+\paragraph{Access by a reader.}
+In reversible cellular automata, collision products were cleared and a new
+probe traversed the remaining background. In SHADOW-003 the full probe
+footprint recovered all the information unique to that background in 45
+of 45 informative collision pairs. The outgoing probe state alone did so
+in 19. In SHADOW-009 a panel of readers recovered the full signal in all
+21 previously unexposed pairs \citep{ClarkShadow2026,ClarkIotaReports2026}.
+A negative reading with one probe need not imply erasure \status{[I]}.
+This motivates specifying the response panel independently of the record.
+
+\paragraph{Persistence across handovers.}
+In RELAY-001, a reader of one record helped form a new record in a fresh lattice. An audit found
+that 26 of 53 classes had both predicted and observed lifetimes capped
+at the observation limit, producing automatic agreement. With growing
+records in 50 of 53 classes, the comparison had little power to detect
+an effect of carrier type. A forecast including copy number outperformed fidelity
+alone for persistence of a paired difference in 13 of 14 eligible classes.
+A difference under matched random draws can nevertheless be unreadable
+to a probe unaware of those draws. In RELAY-002
+such a reader was used. Only five of fourteen classes qualified for
+the lifetime comparison and two for the copy comparison. Each required
+eight \citep{ClarkIotaReports2026}. Both tests were inconclusive.
+Neither experiment establishes a universal fidelity law. A time to
+$1/e$ of a reader signal also answers a different question from the
+first violation of a functional margin \status{[I]}. For this reason,
+Section~\ref{sec:earning} scores the forecast at each observation time
+and gives no credit for matching two censored lifetimes.
+
+\section{Adversarial audit and verdict}
+\label{sec:audit}
+
+\subsection{What a complete state implies}
+
+Let $Z_t$ contain all physical variables, correlations, controls, boundary
+conditions and laws relevant at the declared precision. By completeness,
+\begin{equation}
+  \Efamily=\Phi_{\tau}(Z_t;\Pi,\mathcal A,B,C).
+  \label{eq:complete-state-null}
+\end{equation}
+\emph{Biological reading.} The current state includes any surviving
+chromatin or regulatory route through which prior starvation affects
+reactivation. A residual effect of history after matching a few measured
+variables can expose an incomplete description. A compact model may be
+useful precisely because it omits much of $Z_t$ while preserving the
+responses of interest. Neither result contradicts Eq.~\eqref{eq:complete-state-null}.
+
+\subsection{How claims can fail}
+
+An intervention that leaves the role intact challenges the proposed
+carrier's necessity if removal is verified and alternative routes have
+been controlled. Disagreement between responses from nominally identical
+carrier states challenges sufficiency within the declared context.
+Disappearance of a result under a reasonable change of binning or reader
+limits its scope. If additional measurements eliminate the predictive
+advantage over the rival, the advantage was conditional on the earlier
+information budget. A record must be nominated independently of the
+outcome used to validate it. Otherwise success is circular.
+
+\subsection{Verdict}
+
+\begin{table}[htbp]
+\centering\small
+\caption{What the present argument establishes and what remains at risk.}
+\label{tab:verdict}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.21\linewidth}
+ >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Claim & Present basis & Outstanding test\\
+\midrule
+Functional similarity & A fixed reference and panel define a measurable
+criterion. & Show adequate precision and robustness to reasonable
+observation choices.\\
+\addlinespace
+Biological succession & A promoter mark survives across divisions under
+specified conditions \status{[E]}. & Establish replacement, residual
+memory and preservation of the original response with causal controls.\\
+\addlinespace
+Quantitative forecast & A two-state model links state fractions to
+response distributions. & Predict withheld responses from an independent
+state measurement \status{[P]}.\\
+\addlinespace
+Companion evidence & Recovery, reader dependence and censoring are
+distinguishable in constructed systems. & Test transfer with independent
+systems and readers.\\
+\addlinespace
+Added scientific value & Existing mechanisms can accommodate the
+proposed outcomes. & Demonstrate a predictive or measurement advantage
+against practical alternatives, or successful transfer.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The framework identifies experiments in which a proposed carrier assignment
+can fail. The current evidence leaves its comparative predictive value open
+(Table~\ref{tab:verdict}).
+
+\section{Research path and conclusion}
+\label{sec:path}
+
+\subsection{What would establish added value?}
+\label{sec:earning}
+
+Begin with an empirical comparison. On a training set of conditions,
+specify the strongest available mechanistic account of mark turnover,
+feedback and reactivation, including its mapping to response times.
+Include a simple empirical decay model as a second baseline. Give all
+models the same calibration data, predictor measurements, observation
+horizon and resource budget. Freeze model selection and the mapping
+from record measurements to predicted state fractions before examining withheld outcomes.
+
+For example, train on independent cultures observed at generations zero
+through three and reserve separate cultures at generations four and five. Also reserve one perturbation's
+successor outcomes across generations, allowing all models its original
+and naive calibration data. Score the predicted probabilities $p_j$
+of the re-induction bins using the multicategory Brier loss
+$\sum_j (p_j-\mathbf{1}\{Y=j\})^2$ for observed bin $Y$
+\citep{GneitingRaftery2007}. Average within culture and weight conditions
+equally. Predeclare a meaningful loss reduction. Claim an advantage
+only if the lower simultaneous confidence bound for the paired improvement
+over each rival exceeds that reduction. Check the predicted margin
+crossing separately, retaining censoring and uncertainty.
+
+A different test asks whether a smaller set of measured inputs gives
+accuracy within a prespecified loss margin at lower cost. A transfer
+test would carry the same forecast and tolerance rule into another
+carrier system, allowing new endpoint calibrations but no fitting to
+its successor responses. If a mechanism already gives the same prediction
+as economically, credit that mechanism. No comparison here establishes
+superiority.
+
+\subsection{Conclusion}
+
+The Information-Constraint Principle proposes that persistence of a role
+across physical replacement depends on a successor that carries the
+relevant historical distinction. The substantive work is to identify that
+successor in advance and say how much the response may change. In
+\textit{INO1}, retention of the mark, residual memory and similarity to
+the original response can each have a different lifetime. The proposed
+experiment separates them. A simple mixture supplies one falsifiable
+forecast under explicit assumptions. Its failure would narrow the model
+without erasing the distinction between record and role. The evidence
+supports ICP as an operational framework for testing succession. A
+general quantitative principle remains a hypothesis.
+
+
+
+\section*{Data and code availability}
+No new experimental data were collected. The literature registry and
+manuscript project are at \url{https://github.com/fmertz55/ICP}.
+Section~\ref{sec:testbed} summarizes the author's earlier simulations.
+Their protocols, code and reports are archived at
+\url{https://github.com/fmertz55/iota/tree/c254dcbd3b479ecac0a5a749d94e24a89dd1d6d0}.
+RELAY-002 can be rescored from signal summaries. Raw chains were not stored.
+\section*{Ethics statement}
+This theoretical and computational study used no human participants, human
+tissue, animals, or field samples; ethics approval and consent were not
+applicable.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Declaration of competing interests}
+The author declares no known competing financial interests or personal
+relationships that could have appeared to influence the work reported here.
+
+\section*{CRediT author statement}
+Douglas Clark: Conceptualization; Methodology; Formal analysis; Investigation;
+Data curation; Software; Validation; Visualization; Writing -- original draft;
+Writing -- review and editing; Project administration.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author used OpenAI Codex and Anthropic Claude for literature triage,
+drafting, code review and \LaTeX{} editing. Earlier drafts used Claude Science
+(Claude Opus 5.5) for plotting code and OpenAI Astra 6--6.3 for review.
+OpenAI Codex (GPT-6) assisted with the revised text, mathematical examples,
+source checks and the \texttt{TikZ} code for the three explanatory diagrams.
+All diagrams are schematics. No primary research image was generated or
+altered. The author is responsible for the text, calculations, references
+and figures.
+\begin{thebibliography}{56}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ay and Polani(2008)]{AyPolani2008InformationFlows}
+Nihat Ay and Daniel Polani.
+\newblock Information flows in causal networks.
+\newblock \emph{Advances in Complex Systems}, 11:\penalty0 17--41, 2008.
+\newblock \doi{10.1142/S0219525908001465}.
+
+\bibitem[Barnett and Crutchfield(2015)]{BarnettCrutchfield2015Transducer}
+Nix Barnett and James~P. Crutchfield.
+\newblock Computational mechanics of input--output processes: Structured
+  transformations and the epsilon-transducer.
+\newblock \emph{Journal of Statistical Physics}, 161:\penalty0 404--451, 2015.
+\newblock \doi{10.1007/s10955-015-1327-5}.
+\newblock URL \url{https://arxiv.org/abs/1412.2690}.
+
+\bibitem[Barrangou et~al.(2007)Barrangou, Fremaux, Deveau, Richards, Boyaval,
+  Moineau, Romero, and Horvath]{BarrangouEtAl2007CRISPR}
+Rodolphe Barrangou, Christophe Fremaux, H{\'e}l{\`e}ne Deveau, Melissa
+  Richards, Patrick Boyaval, Sylvain Moineau, Dennis~A. Romero, and Philippe
+  Horvath.
+\newblock {CRISPR} provides acquired resistance against viruses in prokaryotes.
+\newblock \emph{Science}, 315\penalty0 (5819):\penalty0 1709--1712, 2007.
+\newblock \doi{10.1126/science.1138140}.
+
+\bibitem[Bellina et~al.(2025)Bellina, De~Marzo, and
+  Loreto]{BellinaEtAl2025TimeDependentUrn}
+Alessandro Bellina, Giordano De~Marzo, and Vittorio Loreto.
+\newblock Full spectrum of novelties in time-dependent urn models.
+\newblock \emph{Physical Review Research}, 7:\penalty0 023127, 2025.
+\newblock \doi{10.1103/PhysRevResearch.7.023127}.
+
+\bibitem[Clark(2026{\natexlab{a}})]{Clark2026IotaConstraint}
+Douglas Clark.
+\newblock Constraint transport and history-dependent successor accessibility in
+  {IOTA}: An information-first finite local physics model.
+\newblock Manuscript in preparation for submission; project evidence,
+  2026{\natexlab{a}}.
+\newblock URL \url{https://github.com/fmertz55/iota}.
+
+\bibitem[Clark(2026{\natexlab{b}})]{ClarkIotaReports2026}
+Douglas Clark.
+\newblock {IOTA} reversible cellular automata: {SHADOW-003}, {SHADOW-009},
+  {RELAY-001} and {RELAY-002}.
+\newblock Project reports and audits, revision c254dcbd, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/fmertz55/iota/tree/c254dcbd3b479ecac0a5a749d94e24a89dd1d6d0/output/minimal_realization}.
+
+\bibitem[Clark(2026{\natexlab{c}})]{ClarkShadow2026}
+Douglas Clark.
+\newblock {The Shadow Knows}: Interaction records that outlive their carriers
+  in reversible second-order cellular automata.
+\newblock Companion manuscript submitted to Complex Systems,
+  2026{\natexlab{c}}.
+\newblock URL
+  \url{https://github.com/fmertz55/iota/tree/c254dcbd3b479ecac0a5a749d94e24a89dd1d6d0/shadow_paper/complex_systems}.
+
+\bibitem[Corti(2023)]{Corti2023OrganizationalNormativity}
+Luca Corti.
+\newblock Organizational normativity and teleology: A critique.
+\newblock \emph{Synthese}, 202:\penalty0 96, 2023.
+\newblock \doi{10.1007/s11229-023-04255-7}.
+
+\bibitem[Deutsch(2013)]{Deutsch2013Constructor}
+David Deutsch.
+\newblock Constructor theory.
+\newblock \emph{Synthese}, 190:\penalty0 4331--4359, 2013.
+\newblock \doi{10.1007/s11229-013-0279-z}.
+\newblock URL \url{https://arxiv.org/abs/1210.7439}.
+
+\bibitem[Deutsch and Marletto(2015)]{DeutschMarletto2015Information}
+David Deutsch and Chiara Marletto.
+\newblock Constructor theory of information.
+\newblock \emph{Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 471\penalty0 (2174):\penalty0 20140540, 2015.
+\newblock \doi{10.1098/rspa.2014.0540}.
+\newblock URL \url{https://arxiv.org/abs/1405.5563}.
+
+\bibitem[Di~Bona et~al.(2025)Di~Bona, Bellina, De~Marzo, Petralia, Iacopini,
+  and Latora]{DiBonaEtAl2025HigherOrder}
+Gabriele Di~Bona, Alessandro Bellina, Giordano De~Marzo, Angelo Petralia,
+  Iacopo Iacopini, and Vito Latora.
+\newblock The dynamics of higher-order novelties.
+\newblock \emph{Nature Communications}, 16:\penalty0 393, 2025.
+\newblock \doi{10.1038/s41467-024-55115-y}.
+
+\bibitem[Dodd et~al.(2007)Dodd, Micheelsen, Sneppen, and
+  Thon]{DoddEtAl2007EpigeneticMemory}
+Ian~B. Dodd, Mille~A. Micheelsen, Kim Sneppen, and Genevi{\`e}ve Thon.
+\newblock Theoretical analysis of epigenetic cell memory by nucleosome
+  modification.
+\newblock \emph{Cell}, 129\penalty0 (4):\penalty0 813--822, 2007.
+\newblock \doi{10.1016/j.cell.2007.02.053}.
+
+\bibitem[D'Urso et~al.(2016)D'Urso, Takahashi, Xiong, Marone, Coukos,
+  Randise-Hinchliff, Wang, Shilatifard, and Brickner]{DUrsoEtAl2016Memory}
+Agustina D'Urso, Yoh-hei Takahashi, Bin Xiong, Jessica Marone, Robert Coukos,
+  Carlo Randise-Hinchliff, Ji-Ping Wang, Ali Shilatifard, and Jason~H Brickner.
+\newblock {Set1}/{COMPASS} and {Mediator} are repurposed to promote epigenetic
+  transcriptional memory.
+\newblock \emph{eLife}, 5:\penalty0 e16691, 2016.
+\newblock \doi{10.7554/eLife.16691}.
+
+\bibitem[Fari{\~n}a and Vallejo(2026)]{FarinaVallejo2026LambdaB}
+Richard~A. Fari{\~n}a and Sebasti{\'a}n Vallejo.
+\newblock The biological cosmological constant {$\Lambda_B$}: Exploratory
+  propensity, dynamical habitability and the geometric origin of life.
+\newblock \emph{BioSystems}, 265:\penalty0 105816, 2026.
+\newblock \doi{10.1016/j.biosystems.2026.105816}.
+
+\bibitem[Farnsworth(2022)]{Farnsworth2022Information}
+Keith~D. Farnsworth.
+\newblock How an information perspective helps overcome the challenge of
+  biology to physics.
+\newblock \emph{BioSystems}, 217:\penalty0 104683, 2022.
+\newblock \doi{10.1016/j.biosystems.2022.104683}.
+
+\bibitem[Garson(2017)]{Garson2017AgainstOrganizational}
+Justin Garson.
+\newblock Against organizational functions.
+\newblock \emph{Philosophy of Science}, 84, 2017.
+\newblock \doi{10.1086/694009}.
+
+\bibitem[Gneiting and Raftery(2007)]{GneitingRaftery2007}
+Tilmann Gneiting and Adrian~E. Raftery.
+\newblock Strictly proper scoring rules, prediction, and estimation.
+\newblock \emph{Journal of the American Statistical Association}, 102\penalty0
+  (477):\penalty0 359--378, 2007.
+\newblock \doi{10.1198/016214506000001437}.
+
+\bibitem[Griesemer(2024)]{Griesemer2024Scaffolded}
+James Griesemer.
+\newblock Modeling scaffolded development into the adjacent possible
+  environment.
+\newblock \emph{Philosophy of Science}, 91\penalty0 (5):\penalty0 1404--1414,
+  2024.
+\newblock \doi{10.1017/psa.2023.144}.
+
+\bibitem[Halfmann and Lindquist(2010)]{HalfmannLindquist2010Extreme}
+Randal Halfmann and Susan Lindquist.
+\newblock Epigenetics in the extreme: Prions and the inheritance of
+  environmentally acquired traits.
+\newblock \emph{Science}, 330\penalty0 (6004):\penalty0 629--632, 2010.
+\newblock \doi{10.1126/science.1191081}.
+
+\bibitem[Harms and Thornton(2014)]{HarmsThornton2014Contingency}
+Michael~J. Harms and Joseph~W. Thornton.
+\newblock Historical contingency and its biophysical basis in glucocorticoid
+  receptor evolution.
+\newblock \emph{Nature}, 512:\penalty0 203--207, 2014.
+\newblock \doi{10.1038/nature13410}.
+
+\bibitem[Heard and Martienssen(2014)]{HeardMartienssen2014Transgenerational}
+Edith Heard and Robert~A. Martienssen.
+\newblock Transgenerational epigenetic inheritance: Myths and mechanisms.
+\newblock \emph{Cell}, 157\penalty0 (1):\penalty0 95--109, 2014.
+\newblock \doi{10.1016/j.cell.2014.02.045}.
+
+\bibitem[Iacopini et~al.(2018)Iacopini, Milojevi{\'c}, and
+  Latora]{IacopiniEtAl2018Innovation}
+Iacopo Iacopini, Sta{\v{s}}a Milojevi{\'c}, and Vito Latora.
+\newblock Network dynamics of innovation processes.
+\newblock \emph{Physical Review Letters}, 120\penalty0 (4):\penalty0 048301,
+  2018.
+\newblock \doi{10.1103/PhysRevLett.120.048301}.
+
+\bibitem[Jablonka and Raz(2009)]{JablonkaRaz2009Transgenerational}
+Eva Jablonka and Gal Raz.
+\newblock Transgenerational epigenetic inheritance: Prevalence, mechanisms, and
+  implications for the study of heredity and evolution.
+\newblock \emph{The Quarterly Review of Biology}, 84\penalty0 (2):\penalty0
+  131--176, 2009.
+\newblock \doi{10.1086/598822}.
+
+\bibitem[James et~al.(2016)James, Barnett, and
+  Crutchfield]{JamesEtAl2016InformationFlows}
+Ryan~G. James, Nix Barnett, and James~P. Crutchfield.
+\newblock Information flows? a critique of transfer entropies.
+\newblock \emph{Physical Review Letters}, 116:\penalty0 238701, 2016.
+\newblock \doi{10.1103/PhysRevLett.116.238701}.
+
+\bibitem[Kauffman(2000)]{Kauffman2000Investigations}
+Stuart~A. Kauffman.
+\newblock \emph{Investigations}.
+\newblock Oxford University Press, New York, 2000.
+\newblock \doi{10.1093/oso/9780195121049.001.0001}.
+
+\bibitem[Kauffman(2014)]{Kauffman2014Prolegomenon}
+Stuart~A. Kauffman.
+\newblock Prolegomenon to patterns in evolution.
+\newblock \emph{BioSystems}, 123:\penalty0 3--8, 2014.
+\newblock \doi{10.1016/j.biosystems.2014.03.004}.
+
+\bibitem[Kearns et~al.(2015)Kearns, Pham, Tabak, Genga, Silverstein, Garber,
+  and Maehr]{KearnsEtAl2015Demethylase}
+Nicola~A Kearns, Hannah Pham, Barbara Tabak, Ryan~M Genga, Noah~J Silverstein,
+  Manuel Garber, and Ren{\'e} Maehr.
+\newblock Functional annotation of native enhancers with a {Cas9}--histone
+  demethylase fusion.
+\newblock \emph{Nature Methods}, 12\penalty0 (5):\penalty0 401--403, 2015.
+\newblock \doi{10.1038/nmeth.3325}.
+
+\bibitem[Klyubin et~al.(2005)Klyubin, Polani, and
+  Nehaniv]{KlyubinEtAl2005Empowerment}
+Alexander~S. Klyubin, Daniel Polani, and Chrystopher~L. Nehaniv.
+\newblock Empowerment: A universal agent-centric measure of control.
+\newblock In \emph{2005 IEEE Congress on Evolutionary Computation}, pages
+  128--135, 2005.
+\newblock \doi{10.1109/CEC.2005.1554676}.
+
+\bibitem[Kolchinsky and Wolpert(2018)]{KolchinskyWolpert2018Semantic}
+Artemy Kolchinsky and David~H. Wolpert.
+\newblock Semantic information, autonomous agency and non-equilibrium
+  statistical physics.
+\newblock \emph{Interface Focus}, 8:\penalty0 20180041, 2018.
+\newblock \doi{10.1098/rsfs.2018.0041}.
+
+\bibitem[Kullback and Leibler(1951)]{KullbackLeibler1951Information}
+Solomon Kullback and Richard~A. Leibler.
+\newblock On information and sufficiency.
+\newblock \emph{The Annals of Mathematical Statistics}, 22\penalty0
+  (1):\penalty0 79--86, 1951.
+\newblock \doi{10.1214/aoms/1177729694}.
+
+\bibitem[Kundu and Peterson(2010)]{KunduPeterson2010GALMemory}
+Sharmistha Kundu and Craig~L. Peterson.
+\newblock Dominant role for signal transduction in the transcriptional memory
+  of yeast {GAL} genes.
+\newblock \emph{Molecular and Cellular Biology}, 30\penalty0 (10):\penalty0
+  2330--2340, 2010.
+\newblock \doi{10.1128/mcb.01675-09}.
+
+\bibitem[Kundu et~al.(2007)Kundu, Horn, and Peterson]{KunduEtAl2007SWISNF}
+Sharmistha Kundu, Peter~J. Horn, and Craig~L. Peterson.
+\newblock {SWI/SNF} is required for transcriptional memory at the yeast {GAL}
+  gene cluster.
+\newblock \emph{Genes \& Development}, 21\penalty0 (8):\penalty0 997--1004,
+  2007.
+\newblock \doi{10.1101/gad.1506607}.
+
+\bibitem[Lakens(2017)]{Lakens2017Equivalence}
+Dani{\"e}l Lakens.
+\newblock Equivalence tests: A practical primer for {t} tests, correlations,
+  and meta-analyses.
+\newblock \emph{Social Psychological and Personality Science}, 8\penalty0
+  (4):\penalty0 355--362, 2017.
+\newblock \doi{10.1177/1948550617697177}.
+
+\bibitem[Light et~al.(2010)Light, Brickner, Brand, and
+  Brickner]{LightEtAl2010INO1}
+William~H. Light, Donna~G. Brickner, Veronica~R. Brand, and Jason~H. Brickner.
+\newblock Interaction of a {DNA} zip code with the nuclear pore complex
+  promotes {H2A.Z} incorporation and {INO1} transcriptional memory.
+\newblock \emph{Molecular Cell}, 40\penalty0 (1):\penalty0 112--125, 2010.
+\newblock \doi{10.1016/j.molcel.2010.09.007}.
+
+\bibitem[Mandal and Jarzynski(2012)]{MandalJarzynski2012Demon}
+Dibyendu Mandal and Christopher Jarzynski.
+\newblock Work and information processing in a solvable model of {Maxwell's}
+  demon.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 109:\penalty0
+  11641--11645, 2012.
+\newblock \doi{10.1073/pnas.1204263109}.
+
+\bibitem[Marletto(2015)]{Marletto2015Life}
+Chiara Marletto.
+\newblock Constructor theory of life.
+\newblock \emph{Journal of The Royal Society Interface}, 12\penalty0
+  (104):\penalty0 20141226, 2015.
+\newblock \doi{10.1098/rsif.2014.1226}.
+
+\bibitem[Mitchell et~al.(2005)Mitchell, Bayen, and
+  Tomlin]{MitchellEtAl2005Reachable}
+Ian~M. Mitchell, Alexandre~M. Bayen, and Claire~J. Tomlin.
+\newblock A time-dependent {Hamilton--Jacobi} formulation of reachable sets for
+  continuous dynamic games.
+\newblock \emph{IEEE Transactions on Automatic Control}, 50\penalty0
+  (7):\penalty0 947--957, 2005.
+\newblock \doi{10.1109/TAC.2005.851439}.
+
+\bibitem[Monechi et~al.(2017)Monechi, Ruiz-Serrano, Tria, and
+  Loreto]{MonechiEtAl2017Waves}
+Bernardo Monechi, {\'A}lvaro Ruiz-Serrano, Francesca Tria, and Vittorio Loreto.
+\newblock Waves of novelties in the expansion into the adjacent possible.
+\newblock \emph{PLOS ONE}, 12\penalty0 (6):\penalty0 e0179303, 2017.
+\newblock \doi{10.1371/journal.pone.0179303}.
+
+\bibitem[Mont{\'e}vil and Mossio(2015)]{MontevilMossio2015Closure}
+Ma{\"e}l Mont{\'e}vil and Matteo Mossio.
+\newblock Biological organisation as closure of constraints.
+\newblock \emph{Journal of Theoretical Biology}, 372:\penalty0 179--191, 2015.
+\newblock \doi{10.1016/j.jtbi.2015.02.029}.
+
+\bibitem[Patra and Kauffman(2025)]{PatraKauffman2025NoLaw}
+Sudip Patra and Stuart~A. Kauffman.
+\newblock Domains of laws yet domains of no law: Energy and work, responsible
+  free will choice, and doing.
+\newblock \emph{BioSystems}, 253:\penalty0 105501, 2025.
+\newblock \doi{10.1016/j.biosystems.2025.105501}.
+
+\bibitem[Sagawa and Ueda(2010)]{SagawaUeda2010Feedback}
+Takahiro Sagawa and Masahito Ueda.
+\newblock Generalized {Jarzynski} equality under nonequilibrium feedback
+  control.
+\newblock \emph{Physical Review Letters}, 104:\penalty0 090602, 2010.
+\newblock \doi{10.1103/PhysRevLett.104.090602}.
+
+\bibitem[Saint-Pierre(1994)]{SaintPierre1994Viability}
+Patrick Saint-Pierre.
+\newblock Approximation of the viability kernel.
+\newblock \emph{Applied Mathematics and Optimization}, 29:\penalty0 187--209,
+  1994.
+\newblock \doi{10.1007/BF01204182}.
+
+\bibitem[Serio et~al.(2000)Serio, Cashikar, Kowal, Sawicki, Moslehi, Serpell,
+  Arnsdorf, and Lindquist]{SerioEtAl2000Nucleated}
+Tricia~R. Serio, Anil~G. Cashikar, Anthony~S. Kowal, George~J. Sawicki,
+  Jahan~J. Moslehi, Louise Serpell, Morton~F. Arnsdorf, and Susan~L. Lindquist.
+\newblock Nucleated conformational conversion and the replication of
+  conformational information by a prion determinant.
+\newblock \emph{Science}, 289\penalty0 (5483):\penalty0 1317--1321, 2000.
+\newblock \doi{10.1126/science.289.5483.1317}.
+
+\bibitem[Shalizi and
+  Crutchfield(2001)]{ShaliziCrutchfield2001ComputationalMechanics}
+Cosma~Rohilla Shalizi and James~P. Crutchfield.
+\newblock Computational mechanics: Pattern and prediction, structure and
+  simplicity.
+\newblock \emph{Journal of Statistical Physics}, 104:\penalty0 817--879, 2001.
+\newblock \doi{10.1023/A:1010388907793}.
+\newblock URL \url{https://arxiv.org/abs/cond-mat/9907176}.
+
+\bibitem[Shorter and Lindquist(2005)]{ShorterLindquist2005Prions}
+James Shorter and Susan Lindquist.
+\newblock Prions as adaptive conduits of memory and inheritance.
+\newblock \emph{Nature Reviews Genetics}, 6\penalty0 (6):\penalty0 435--450,
+  2005.
+\newblock \doi{10.1038/nrg1616}.
+
+\bibitem[Steel et~al.(2020)Steel, Hordijk, and
+  Kauffman]{SteelEtAl2020Combinatorial}
+Mike Steel, Wim Hordijk, and Stuart~A. Kauffman.
+\newblock Dynamics of a birth--death process based on combinatorial innovation.
+\newblock \emph{Journal of Theoretical Biology}, 491:\penalty0 110187, 2020.
+\newblock \doi{10.1016/j.jtbi.2020.110187}.
+
+\bibitem[Sump et~al.(2022)Sump, Brickner, D'Urso, Kim, and
+  Brickner]{SumpEtAl2022INO1Memory}
+Bethany Sump, Donna~G Brickner, Agustina D'Urso, Elina Kim, and Jason~H
+  Brickner.
+\newblock Mitotically heritable, {RNA} polymerase {II}-independent {H3K4}
+  dimethylation stimulates {INO1} transcriptional memory.
+\newblock \emph{eLife}, 11:\penalty0 e77646, 2022.
+\newblock \doi{10.7554/elife.77646}.
+
+\bibitem[Taalbi(2026)]{Taalbi2026AdjacentPossible}
+Josef Taalbi.
+\newblock Long-run patterns in the discovery of the adjacent possible.
+\newblock \emph{Industrial and Corporate Change}, 35\penalty0 (1):\penalty0
+  123--149, 2026.
+\newblock \doi{10.1093/icc/dtaf028}.
+
+\bibitem[Toyabe et~al.(2010)Toyabe, Sagawa, Ueda, Muneyuki, and
+  Sano]{ToyabeEtAl2010InformationEnergy}
+Shoichi Toyabe, Takahiro Sagawa, Masahito Ueda, Eiro Muneyuki, and Masaki Sano.
+\newblock Experimental demonstration of information-to-energy conversion and
+  validation of the generalized {Jarzynski} equality.
+\newblock \emph{Nature Physics}, 6:\penalty0 988--992, 2010.
+\newblock \doi{10.1038/nphys1821}.
+
+\bibitem[Tria et~al.(2014)Tria, Loreto, Servedio, and
+  Strogatz]{TriaEtAl2014Novelties}
+Francesca Tria, Vittorio Loreto, Vito D.~P. Servedio, and Steven~H. Strogatz.
+\newblock The dynamics of correlated novelties.
+\newblock \emph{Scientific Reports}, 4:\penalty0 5890, 2014.
+\newblock \doi{10.1038/srep05890}.
+
+\bibitem[Ubaldi et~al.(2021)Ubaldi, Burioni, Loreto, and
+  Tria]{UbaldiEtAl2021SocialNetworks}
+Enrico Ubaldi, Raffaella Burioni, Vittorio Loreto, and Francesca Tria.
+\newblock Emergence and evolution of social networks through exploration of the
+  adjacent possible space.
+\newblock \emph{Communications Physics}, 4:\penalty0 28, 2021.
+\newblock \doi{10.1038/s42005-021-00527-1}.
+
+\bibitem[Vaidya et~al.(2012)Vaidya, Manapat, Chen, Xulvi-Brunet, Hayden, and
+  Lehman]{VaidyaEtAl2012CooperativeRNA}
+Nilesh Vaidya, Michael~L. Manapat, Irene~A. Chen, Ramon Xulvi-Brunet, Eric~J.
+  Hayden, and Niles Lehman.
+\newblock Spontaneous network formation among cooperative {RNA} replicators.
+\newblock \emph{Nature}, 491\penalty0 (7422):\penalty0 72--77, 2012.
+\newblock \doi{10.1038/nature11549}.
+
+\bibitem[Vasas et~al.(2010)Vasas, Szathm{\'a}ry, and
+  Santos]{VasasEtAl2010Evolvability}
+Vera Vasas, E{"o}rs Szathm{\'a}ry, and Mauro Santos.
+\newblock Lack of evolvability in self-sustaining autocatalytic networks
+  constraints metabolism-first scenarios for the origin of life.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 107, 2010.
+\newblock \doi{10.1073/pnas.0912628107}.
+
+\bibitem[Weinreich et~al.(2006)Weinreich, Delaney, DePristo, and
+  Hartl]{WeinreichEtAl2006MutationalPaths}
+Daniel~M. Weinreich, Nigel~F. Delaney, Mark~A. DePristo, and Daniel~L. Hartl.
+\newblock Darwinian evolution can follow only very few mutational paths to
+  fitter proteins.
+\newblock \emph{Science}, 312:\penalty0 111--114, 2006.
+\newblock \doi{10.1126/science.1123539}.
+
+\bibitem[Wissner-Gross and Freer(2013)]{WissnerGrossFreer2013CausalEntropy}
+Alexander~D. Wissner-Gross and Cameron~E. Freer.
+\newblock Causal entropic forces.
+\newblock \emph{Physical Review Letters}, 110:\penalty0 168702, 2013.
+\newblock \doi{10.1103/PhysRevLett.110.168702}.
+
+\bibitem[Zacharioudakis et~al.(2007)Zacharioudakis, Gligoris, and
+  Tzamarias]{ZacharioudakisEtAl2007GALMemory}
+Ioannis Zacharioudakis, Thomas Gligoris, and Dimitris Tzamarias.
+\newblock A yeast catabolic enzyme controls transcriptional memory.
+\newblock \emph{Current Biology}, 17\penalty0 (23):\penalty0 2041--2046, 2007.
+\newblock \doi{10.1016/j.cub.2007.10.044}.
+
+\end{thebibliography}
+
+\end{document}

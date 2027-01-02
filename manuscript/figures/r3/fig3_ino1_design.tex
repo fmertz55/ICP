@@ -1,0 +1,53 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{163952}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{rust}{HTML}{A43D13}
+\definecolor{pale}{HTML}{E5F3EF}
+\definecolor{sand}{HTML}{FBECE1}
+\definecolor{fog}{HTML}{ECF1F5}
+\definecolor{edge}{HTML}{A1B4C1}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,draw=navy,text=navy,
+ every node/.style={font=\sffamily\small,inner sep=0pt,align=center},
+ head/.style={anchor=west,font=\sffamily\bfseries\small},
+ lefttext/.style={anchor=west},
+ flow/.style={-{Stealth[length=4pt]},line width=.8pt}]
+
+\node[head] at (0,6) {A \quad Main comparison at each generation $k=0,\ldots,5$};
+\foreach \x/\len/\shade/\words in {0/89/fog/{Established\\memory},105/99/pale/{Latent interval\\Sfl1 absent},220/80/fog/{Sfl1\\restored},316/94/sand/{Read response\\under each $\pi$}}{
+ \fill[\shade] (\x,21) rectangle ++(\len,40);
+ \node at (\x+\len/2,41) {\words};
+}
+\foreach \x in {90,205,301} \draw[flow] (\x,41)--++(13,0);
+\draw[teal] (155,61) -- (155,70) -- (260,70) -- (260,61);
+\node[text=teal] at (207,82) {Mark measured during the interval and again at readout};
+\draw[edge] (0,97)--(410,97);
+\node[head] at (0,112) {B \quad Distinct questions for the seven arms};
+\foreach \pos/\arm/\cond/\cycle/\target in {
+ 151/a/Original memory/None/Fixed response reference $R$,
+ 174/b/Latent interval/Yes/Test $S_k$ against both references,
+ 197/c/Set3 also absent in interval/Yes/Compare maintenance with (b),
+ 220/d/Matched sham/Yes/Estimate handling effects,
+ 243/e/Naive history/Yes/Matched control $N_k$,
+ 266/f/Division arrest/Yes/Compare equal elapsed times,
+ 289/g/Selective erasure proposed/Yes/Check for rewriting after return}{
+ \fill[fog] (0,\pos-10) rectangle (410,\pos+10);
+ \node[lefttext] at (5,\pos) {(\arm) \cond};
+ \node at (178,\pos) {\cycle};
+ \node[lefttext] at (218,\pos) {\target};
+}
+\node[head] at (5,132) {History or contrast};
+\node[font=\sffamily\bfseries\small] at (178,132) {Sfl1 cycle};
+\node[head] at (218,132) {Purpose};
+\node[head] at (0,320) {C \quad Two distances at the same readout};
+\fill[pale] (0,334) rectangle (199,376);
+\fill[sand] (207,334) rectangle (410,376);
+\node[text=teal] at (99,355) {Residual memory $M_k$\\How far from naive?};
+\node[text=rust] at (308,355) {Functional drift $D_k$\\How far from the original?};
+\node at (205,391) {A positive memory signal can coexist with drift beyond the margin.};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,5 @@
+- A response can reveal prior experience after its original function has drifted.
+- Two comparisons separate residual memory from drift relative to a fixed reference.
+- A proposed INO1 test separates mark retention from recovery of function.
+- A two-state example shows why mark and functional decay rates can differ.
+- Carrier-based forecasts can be compared with feasible mechanistic models.

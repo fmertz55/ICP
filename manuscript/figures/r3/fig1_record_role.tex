@@ -1,0 +1,50 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{163952}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{rust}{HTML}{A43D13}
+\definecolor{pale}{HTML}{E5F3EF}
+\definecolor{sand}{HTML}{FBECE1}
+\definecolor{fog}{HTML}{ECF1F5}
+\definecolor{edge}{HTML}{A1B4C1}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,draw=navy,text=navy,
+ every node/.style={font=\sffamily\small,inner sep=0pt,align=center},
+ head/.style={anchor=west,font=\sffamily\bfseries\small},
+ lefttext/.style={anchor=west},
+ flow/.style={-{Stealth[length=4pt]},line width=.8pt}]
+
+\node[head] at (0,6) {A \quad Track the record through material turnover};
+\foreach \x/\n/\lbl in {12/8/0,155/4/1,298/0/2}{
+ \foreach \i in {0,...,7}{
+  \ifnum\i<\n \fill[navy] (\x+12*\i,23) rectangle ++(10,19);
+  \else \draw[teal,fill=pale] (\x+12*\i,23) rectangle ++(10,19);\fi
+ }
+ \node at (\x+47,55) {$c_{\lbl}$};
+}
+\foreach \x in {112,255} \draw[flow] (\x,32) -- ++(36,0);
+\fill[navy] (28,69) rectangle ++(9,9);
+\node[lefttext] at (42,74) {Original material};
+\draw[teal,fill=pale] (146,69) rectangle ++(9,9);
+\node[lefttext] at (160,74) {Replacement};
+\node[anchor=east] at (407,74) {Assay the mark separately.};
+\draw[edge] (0,92)--(410,92);
+\node[head] at (0,108) {B \quad Compare one successor with two references};
+\node[lefttext] at (0,127) {Illustrative probability of an early response};
+\foreach \x/\bg/\val/\descr in {59/fog/0.20/Naive control,205/sand/0.50/Successor,351/pale/0.80/Original memory}{
+ \fill[\bg] (\x-57,144) rectangle ++(114,43);
+ \node at (\x,155) {\descr};
+ \node[font=\sffamily\bfseries] at (\x,174) {\val};
+}
+\foreach \x/\lab in {59/N_k,205/S_k,351/R} \node at (\x,199) {$\lab$};
+\draw[teal,thick] (59,208) -- ++(0,7) -- (202,215) -- ++(0,-7);
+\draw[rust,thick] (208,208) -- ++(0,7) -- (351,215) -- ++(0,-7);
+\node[text=teal] at (130,229) {Memory $M_k = 0.30$};
+\node[text=rust] at (280,229) {Drift $D_k = 0.30$};
+\fill[fog] (0,245) rectangle (410,278);
+\node at (205,261) {History remains detectable. With a drift margin of $0.06$,\\the successor fails the original-response test.};
+
+\end{tikzpicture}
+\end{document}

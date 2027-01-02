@@ -1,12 +1,8 @@
 \section{The adjacent possible and its carriers}
 \label{sec:ap}
 
-Of the native formalisms, the adjacent possible is the closest to ICP and the
-one in which ICP has the clearest opportunity to contribute. This section sets
-out what the formal theory already establishes, identifies the step it leaves
-unspecified, and states a prediction that separates a carrier-based account
-from the existing models.
-
+A novelty can open a previously inaccessible response. Does that response
+remain accessible after the structure that enabled it disappears?
 \subsection{What is formalized}
 
 Kauffman defined the chemical adjacent possible as the molecular species absent
@@ -17,9 +13,9 @@ evolution \citep{Kauffman2014Prolegomenon,PatraKauffman2025NoLaw}. Tria,
 Loreto, Servedio, and Strogatz gave the idea its first minimal mathematical
 form \citep{TriaEtAl2014Novelties}. In their urn model with triggering, an
 element drawn from an urn is returned together with $\rho$ copies
-(reinforcement); if and only if the element is new, $\nu+1$ brand-new elements
+(reinforcement). If and only if the element is new, $\nu+1$ brand-new elements
 are also added, so that $\nu+1$ is the size of the adjacent possible opened by
-that novelty. The balance of the two processes fixes the statistics: the number
+that novelty. The balance of the two processes fixes the statistics. The number
 of distinct elements grows as $D(N)\sim N^{\nu/\rho}$ for $\nu<\rho$, as $N\log
 N$ for $\nu=\rho$, and linearly for $\nu>\rho$, with Zipf's law $f(R)\sim
 R^{-\rho/\nu}$. A semantic-triggering variant reproduces the clustering of
@@ -55,120 +51,59 @@ art \status{[E]}.
 
 \subsection{What is left unspecified}
 
-In each of these models the opening step is postulated. The triggering
-parameter $\nu$, or its time-dependent generalization, is fitted to data, and
-the elements it adds are featureless new colours or nodes; what in the system
-produces them lies outside the model. Two further features follow from this
-construction. First, the basic urn never removes elements, so possibilities
-once opened stay open indefinitely: in the ledger of
-Eq.~\eqref{eq:possibility-flux-ledger} only the enabled set $E$ is populated,
-and the lost set $L$ is empty by construction. Second, the opened
-possibilities depend on the history only through the count and order of past
-novelties, not through any structure that remains physically present.
+In the basic triggering urn a draw adds colours according to the rule.
+Once added, they stay in the urn. Some leave the novelty frontier by
+being drawn. To isolate loss of accessibility, hold the repertoire of
+already realized types fixed across comparisons. What determines whether
+a particular undrawn type is still available?
 
-Kauffman's enabling constraints name the missing element without making it
-operational. This is the step ICP's carrier criterion is designed for. In its
-terms, an account of how the adjacent possible expands must identify an
-embodied carrier $m$, formed by the novelty event, whose presence makes the
-frontier $\mathcal J^{\pi,\ell}_{t,\tau}$ of Eq.~\eqref{eq:adjacent-frontier}
-larger than it is under a matched reference $m_0$. The triggering size then
-becomes an intervention--response quantity,
+Compare a proposed enabling carrier $m$ with a matched reference $m_0$,
+holding history up to the intervention, resources and the type map fixed.
+The difference in frontier sizes is
 \begin{equation}
  \nu_{\mathrm{C}}(m)
  :=\bigl|\mathcal J^{\pi,\ell}_{t,\tau}(m)\bigr|
   -\bigl|\mathcal J^{\pi,\ell}_{t,\tau}(m_0)\bigr|,
  \label{eq:carrier-triggering}
 \end{equation}
-measured by ablating, restoring, or replacing the carrier rather than fitted to
-a sequence. $\nu_{\mathrm{C}}$ is a single number and discards which types
-were gained or lost (a one-for-one swap gives $\nu_{\mathrm{C}}=0$), so it must
-be reported with the ledger of Eq.~\eqref{eq:possibility-flux-ledger} applied
-to the two frontiers: $E=\mathcal J(m)\setminus\mathcal J(m_0)$ and
-$L=\mathcal J(m_0)\setminus\mathcal J(m)$, indices suppressed.
-\emph{Biological reading:} the change in one-mutation-reachable receptor
-specificities when a permissive substitution is reverted. ICP does not supply the mechanism that makes $\nu_{\mathrm{C}}$ positive
-in a given system; that is chemistry, biophysics, or sociology. It supplies the
-test that would identify the mechanism, and the accounting under which the
-identification can fail.
+a scalar. Report the retained, enabled and lost identities alongside it.
+Exchanging one type for another leaves $\nu_{\mathrm C}=0$.
+\emph{Biological reading.} The net change in reachable receptor specificities
+when a permissive substitution is present.
 
-\subsection{A discriminating prediction}
+\subsection{A conditional intervention contrast}
 
-The two accounts differ on one point that can be tested. In an urn model,
-possibilities opened by a novelty persist whatever happens afterwards. On the
-carrier account, an opened possibility persists only while its carrier, or a
-role-equivalent successor, remains realized:
-\begin{quote}
-\textbf{Carrier dependence of the adjacent possible.} If the carrier formed by
-a novelty event is removed after the event, without a successor, the
-possibilities it opened leave the frontier, and they return if the carrier is
-restored. \status{[P]}
-\end{quote}
-A pure triggering model predicts no change in the frontier under this
-intervention, because the history of novelties is unchanged. In ledger terms,
-the carrier account predicts that removal moves the opened types into $L$ and
-restoration returns them to $E$, whereas urn models keep $L$ empty throughout
-(Fig.~\ref{fig:ledger}b).
-\begin{figure}[t]
+Name an undrawn type, its proposed sole enabling structure and the conditions
+under which restoration should suffice. A history-only rule that ignores
+the intervention leaves the type accessible at fixed draw history.
+The sole-carrier account predicts loss on removal and recovery on restoration
+with the rest of the system held fixed \status{[P]}. Continued accessibility
+after verified removal rejects the stipulated necessity. Failure to recover
+challenges the sufficiency of restoration. A redundant route can preserve the
+type, and a mechanistic model can predict either result. This comparison
+does not separate ICP from all triggering models.
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{manuscript/figures/fig2_ledger_carrier.pdf}
-\caption{The possibility ledger, and the intervention that separates the
-carrier account from urn models. (a)~Pre- and post-supports $R_0$ and $R_1$
-over eight registered types. The signed deformation $\chi$ of
-Eq.~\eqref{eq:signed-kl-duality} is positive for pruning and negative for
-enabling, but zero under complete turnover, where four types are lost and four
-different types are enabled; the ledger $K$, $E$, $L$ of
-Eq.~\eqref{eq:possibility-flux-ledger} keeps these identities. (b)~Frontier
-size $|\mathcal J|$ under the carrier intervention of Section~\ref{sec:ap}. A
-novelty event forms carrier $m$ and opens $\nu_{\mathrm{C}}$ new types
-(Eq.~\eqref{eq:carrier-triggering}). In an urn model with triggering, opened
-types stay open, so $L$ is empty by construction. On the carrier account,
-removing the carrier without a successor closes those types (they enter $L$),
-and restoring it reopens them (they enter $E$). A complete mechanistic model
-of a given system may predict the same; the contrast is with phenomenological
-urn models. Schematic; no data shown. Figure drafted with Claude Science (Claude Opus 5.5), which wrote the matplotlib code for this schematic, and reviewed with OpenAI Astra 6.3; the author verified the content and takes responsibility for it.}
+\includegraphics[width=\linewidth]{manuscript/figures/r3/fig2_ledger_carrier.pdf}
+\caption{Panel A shows a turnover that cancels in a count. Filled squares
+identify accessible types. Panel B holds the already realized repertoire
+fixed across interventions on a single candidate structure. Both predictions
+are conditional on the stated model. Explanatory schematic drawn in
+\texttt{TikZ} using code prepared with OpenAI Codex (GPT-6).}
 \label{fig:ledger}
-\end{figure} A complete
-mechanistic model of a particular system may of course predict the same as the
-carrier account; the prediction distinguishes ICP from the phenomenological
-models of the adjacent possible, not from complete-state dynamics.
+\end{figure}
 
-Molecular evolution already provides a case consistent with the prediction.
-During the evolution of cortisol specificity in the ancestral glucocorticoid
-receptor, permissive substitutions were functionally neutral in isolation but
-had to be present for the large-effect function-switching mutations to be
-tolerated \citep{HarmsThornton2014Contingency} \status{[E]}. In the terms above, the
-permissive substitutions are the carrier, the set of tolerable
-function-switching mutations is the enabled set $E$, and the dependence of
-tolerance on their presence is the carrier dependence of that frontier \status{[I]}. The
-same study found that permissive genotypes were extremely rare: a library of
-thousands of variants of the ancestral protein recovered the historical
-permissive substitutions but no alternatives, because a permissive mutation
-must stabilize specific local structure, preserve the energetic balance between
-conformations, and be compatible with both ancestral and derived structures
-\citep{HarmsThornton2014Contingency}. Contingency in which few paths are open
-also appears in the exhaustive reconstruction of TEM $\beta$-lactamase
-trajectories \citep{WeinreichEtAl2006MutationalPaths}. These are cases in which
-the opener of an adjacent possible has been identified physically and in which
-its ablation is experimentally meaningful.
-
-The pattern also connects to the crossover of
-Eq.~\eqref{eq:constraint-enablement-crossover}. Permissive substitutions
-restrict nothing measurable at the level of immediate receptor function, yet
-they enlarge the set of later functional changes; a carrier that prunes
-microstates while enlarging the role frontier is the general form of the same
-observation \status{[I]}.
-
+Permissive substitutions in the ancestral glucocorticoid receptor
+allowed later function-switching mutations that otherwise were poorly
+tolerated \citep{HarmsThornton2014Contingency} \status{[E]}. Their
+relevance is that a candidate enabling structure can be named before
+a comparison \status{[I]}. The example alone establishes neither the
+absence of alternative routes nor a general rule of restoration.
 \subsection{From statistics to carriers}
 
-The urn models explain the statistics of discovery from a small number of
-parameters. The carrier account asks what sets those parameters. If it is
-correct, the triggering and reinforcement rates of a system should be
-predictable from measured properties of its carriers: how often novelty events
-form a carrier, how large a frontier each carrier opens, and how long carriers
-survive or are succeeded. A time-dependent triggering rate
-\citep{BellinaEtAl2025TimeDependentUrn} would then be read as a changing
-population of realized carriers. Making that link quantitative in one system,
-by predicting $\nu$ and its time dependence from carrier measurements before
-fitting the sequence, is the most direct way in which ICP could become an
-explanation of the adjacent possible rather than a redescription of it
-\status{[P]}.
+A stronger test would use independent measurements of the frequency of
+carrier formation, the number of accessible types per carrier and the
+duration of access to predict the time-dependent triggering rate
+\citep{BellinaEtAl2025TimeDependentUrn} before fitting a discovery
+sequence \status{[P]}. No such forecast follows from counting types alone.

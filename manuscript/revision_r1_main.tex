@@ -6,6 +6,8 @@
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs,tabularx,longtable,array}
 \usepackage{graphicx}
+\usepackage{placeins}
+\DeclareMathOperator{\TV}{TV}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -23,7 +25,7 @@
   urlcolor=icpteal,
   pdftitle={The Constrained Future: Testing an Information-Constraint Principle for Persistence Across Carrier Replacement},
   pdfauthor={Douglas Clark},
-  pdfsubject={BioSystems hypothesis paper, revision 2},
+  pdfsubject={BioSystems hypothesis paper, revision 3},
   pdfkeywords={information constraint, adjacent possible, constraint closure, epigenetic memory, carrier succession, persistent organization, relative entropy}
 }
 
@@ -31,6 +33,11 @@
 \renewcommand{\arraystretch}{1.14}
 \emergencystretch=2em
 \onehalfspacing
+\renewcommand{\topfraction}{0.87}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.83}
+\widowpenalty=6000
+\clubpenalty=6000
 
 \newcommand{\ICP}{\textsc{ICP}}
 \newcommand{\IOTA}{\textsc{IOTA}}
@@ -51,30 +58,27 @@
 \noindent\textbf{Article type:} Hypothesis Paper
 
 \begin{abstract}
-Living organization persists while its material components are replaced, yet
-persistence of a physical record and persistence of the role it plays are
-rarely distinguished experimentally. We state the Information-Constraint
-Principle (ICP) as a hypothesis under test, not an established principle:
-physically effective information is an interaction-formed, embodied constraint
-on an indexed family of future responses, and it persists only when its causal
-role is re-instantiated in successor carriers. Constraint closure,
-computational mechanics and semantic information already explain much of
-this; ICP adds an interventional test of whether an inherited constraint
-retains its causal role across successive physical realizations. For the
-adjacent possible, ICP treats the step that opens new possibilities as an
-intervention on an embodied carrier and predicts, unlike triggering models,
-that opened possibilities close when their carrier is removed. Applied to yeast
-\textit{INO1} transcriptional memory, the test shows that a chromatin record
-survives several replication cycles but depends on a maintenance complex, and
-that succession of the functional role is untested. We specify an experiment
-with controls that separate an inherited record from re-establishment by
-restored machinery, and compare its predicted outcomes, arm by arm, with those
-of a nucleosome-modification model. The analysis rests on one worked biological
-system; artificial-life results from a companion study are illustrative only.
-Established findings, interpretations and untested predictions are labelled
-separately throughout. ICP would earn principle status only if carrier
-interventions predicted held-out changes in future responses that the best
-complete-state model of the same system misses.
+When a biological record survives cell division, how much of its original
+function survives with it? A response can still reveal a cell's history even
+after its timing has changed substantially. We propose the Information-Constraint
+Principle (ICP) as a hypothesis about persistence of a causal role across
+replacement of its physical carrier. Building on constraint closure, computational
+mechanics and semantic information, we specify two comparisons under the same
+interventions. Distance from a matched naive population measures residual
+memory. Distance from the original response measures functional drift. We
+apply this distinction to transcriptional memory at the yeast \textit{INO1}
+locus. Published work shows that promoter H3K4 dimethylation can persist for
+several divisions after loss of an initiating factor. Whether the original
+reactivation response survives that interval remains open. We propose a
+reference-based similarity test and distinguish recovery from continuous
+maintenance. A two-state example shows why molecular retention and relative
+entropy can decay at different rates even with linear mixing. Under explicit
+assumptions, independently estimated retention predicts the full
+response distribution. Companion simulations illustrate how the choice of
+reader and observation horizon limits inference. The proposed criterion
+organizes tests of carrier succession. Its predictive value relative to
+available mechanistic models and its transfer across biological systems
+remain unestablished.
 \end{abstract}
 
 \noindent\textbf{Keywords:} information constraint; adjacent possible;
@@ -95,12 +99,12 @@ organization
 
 
 \section*{Data and code availability}
-The literature registry, exact search log, claim--evidence matrix, rival and
-falsification registers, formal derivations, and manuscript sources are
-available at \url{https://github.com/fmertz55/ICP}. The simulation code,
-preregistrations, and frozen outputs of the companion artificial-life study are
-available at \url{https://github.com/fmertz55/iota}.
-
+No new experimental data were collected. The literature registry and
+manuscript project are at \url{https://github.com/fmertz55/ICP}.
+Section~\ref{sec:testbed} summarizes the author's earlier simulations.
+Their protocols, code and reports are archived at
+\url{https://github.com/fmertz55/iota/tree/c254dcbd3b479ecac0a5a749d94e24a89dd1d6d0}.
+RELAY-002 can be rescored from signal summaries. Raw chains were not stored.
 \section*{Ethics statement}
 This theoretical and computational study used no human participants, human
 tissue, animals, or field samples; ethics approval and consent were not
@@ -119,17 +123,14 @@ Data curation; Software; Validation; Visualization; Writing -- original draft;
 Writing -- review and editing; Project administration.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-During preparation of this work, the author used OpenAI Codex and Anthropic
-Claude for AI-assisted literature triage, drafting, code review, and LaTeX
-editing. For the revision, the author used Claude Science with Claude Opus 5.5
-(Anthropic) for drafting, reference checking, and LaTeX editing, and to write
-the plotting code for the explanatory schematics in Figures~1--3; OpenAI Astra
-6 to 6.3 was used to review drafts and comment on them. Each figure caption
-states how the figure was made. No figure shows data, and no AI tool generated
-a primary research image. The author reviewed and verified the cited sources,
-calculations, code, claims, figures, and final text and takes full
-responsibility for the content of the publication.
-
+The author used OpenAI Codex and Anthropic Claude for literature triage,
+drafting, code review and \LaTeX{} editing. Earlier drafts used Claude Science
+(Claude Opus 5.5) for plotting code and OpenAI Astra 6--6.3 for review.
+OpenAI Codex (GPT-6) assisted with the revised text, mathematical examples,
+source checks and the \texttt{TikZ} code for the three explanatory diagrams.
+All diagrams are schematics. No primary research image was generated or
+altered. The author is responsible for the text, calculations, references
+and figures.
 \bibliographystyle{plainnat}
 \bibliography{library/references}
 

@@ -1,32 +1,19 @@
-# BioSystems submission checklist: ICP Hypothesis Paper
+# BioSystems working draft R3
 
-## Complete
+Hypothesis Paper BIOSYS-D-26-01842 · 29 December 2026 · Unsubmitted
 
-- Journal-facing LaTeX master and PDF
-- Article type identified as Hypothesis Paper
-- Abstract at or below 250 words
-- Six keywords
-- Five highlights, each at or below 85 characters
-- Corresponding-author email
-- Data/code availability, ethics, funding, competing-interest, CRediT, and AI-use statements
-- Numbered citations with resolved bibliography
-- Figure-free submission source and PDF
-- Deterministic source ZIP with hashes verified against repository inputs
-- SHA-256 sidecars for the source ZIP and review PDF
-- Canonical JSON build manifest with input, artifact, and Git metadata
-- Cover-letter and presubmission-inquiry drafts
-- Related-manuscript overlap statement
-- Clean LaTeX build and visual PDF review
+## Reproducible checks
 
-## Author-supplied or external actions still required
+- Run `make revision_r3`. The standalone manuscript includes all 56 references.
+- Check the five highlights, six keywords, 205-word abstract, three diagrams, five tables and twelve numbered equations against the proof.
+- Verify the package with `shasum -a 256 -c SHA256SUMS.txt` in `output/submission/biosystems_r3/`.
+- Check the two reference comparisons in Box 1, the Figure 1 example and the failure rule in Section 6.3. Make sure Figure 3B, Table 4 and the text agree on arms (c) and (g).
+- If editing further, recheck the response against the final line numbers and any additional instructions from the editor.
 
-- Confirm or replace the affiliation “Independent Researcher”
-- Supply the full postal address required by the submission system
-- Supply the corresponding author's ORCID
-- Confirm the no-external-funding and no-competing-interest declarations
-- Create immutable, DOI-backed releases of both repositories (for example,
-  through Zenodo) and replace repository-only citations with release DOIs
-- Post distinct preprints and insert their identifiers in both manuscripts
-- Obtain written editorial guidance before simultaneous submission of the pair
-- Add the related manuscript's DOI or BioSystems manuscript number when one is
-  available
+## Scientific and author review
+
+- The 10% allowance is a proposed fraction of the lower bound on initial separation. Justify the biologically acceptable margin before any prospective test. Panel calibration, coverage and power remain open.
+- Section 6.4 makes a conditional forecast. Section 7 reports earlier work including a censored comparison and inconclusive follow-up. No new biological observations are claimed.
+- Confirm the status of the companion manuscripts and the author details, funding, ethics, competing interests, CRediT, data availability and AI disclosures before filing.
+- Use current declarations if requested by the journal. Keep signatures and peer-review correspondence private.
+- Check the journal-generated proof and record the files actually sent separately if submitted. R1 and R2 remain frozen.
