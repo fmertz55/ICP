@@ -16,6 +16,7 @@ OUTPUT = ROOT / "output/submission/biosystems_r3"
 PROOF = ROOT / "output/pdf/icp_biosystems_revision_r3.pdf"
 STEM = "icp_constrained_future_r3"
 LETTER = "biosystems_cover_letter_r3"
+DECLARATION = "declaration_of_interest_r3"
 
 
 def check(ok, detail):
@@ -84,12 +85,15 @@ def build(work):
           "Cross-references differ in standalone proof")
     letter = shutil.copyfile(SUPPORT / f"{LETTER}.tex", work / f"{LETTER}.tex")
     letter_pdf = compile_tex(letter)
+    declaration = shutil.copyfile(SUPPORT / f"{DECLARATION}.tex", work / f"{DECLARATION}.tex")
+    declaration_pdf = compile_tex(declaration)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     PROOF.parent.mkdir(parents=True, exist_ok=True)
     for image in images:
         shutil.copyfile(image, FIGURES / image.name)
     shutil.copyfile(pdf, PROOF)
-    artifacts = [tex, pdf, *images, highlights, letter, letter_pdf]
+    artifacts = [tex, pdf, *images, highlights, letter, letter_pdf,
+                 declaration, declaration_pdf]
     sums = []
     for item in sorted(artifacts, key=lambda p: p.name):
         dest = shutil.copyfile(item, OUTPUT / item.name)
